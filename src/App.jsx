@@ -17,7 +17,8 @@ function App() {
                     <Route path="/news" element={<NewsPage/>} />
                     <Route path="/projects" element={<ProjectsPage/>} />
                     <Route path="/members" element={<MembersPage/>} />
-                    <Route path="/events" element={<EventsPage/>} />
+                    <Route path="/events" element={<EventsPage/>}/>
+                    <Route path="/events/:id" element={<EventsPage/>}/>
                 </Routes>
             </main>
             <Footer />

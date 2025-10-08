@@ -6,7 +6,7 @@ import './MemberCard.css'
 function MemberCard({
   obj
 }) {
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState()
 
   return (
     <>

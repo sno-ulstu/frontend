@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { useParams } from 'react-router-dom'
 import Modal from '../Modal/Modal'
 import './EventCard.css'
 
 function EventCard({
     obj
 }) {
-    const [isModalOpen, setIsModalOpen] = useState(false)
+    const [isModalOpen, setIsModalOpen] = useState(useParams().id == obj.id || false)
 
     const shortDescription = obj.description.length > 100
         ? `${obj.description.substring(0, 100)}...`
