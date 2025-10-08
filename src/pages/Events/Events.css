@@ -1,0 +1,32 @@
+.events-page {
+  padding: 2rem 1rem;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.events-page h1 {
+  color: white;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.events-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem; 
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .events-container {
+    grid-template-columns: 1fr; 
+  }
+}
+
+@media (min-width: 1400px) {
+  .events-container {
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
