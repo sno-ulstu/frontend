@@ -17,8 +17,6 @@ function EventCard({
     return (
         <>
             <div className="event-card">
-                {/* {obj.isNew && <span className="event-badge">Новое</span>} */}
-
                 <div className="event-image">
                     <img
                         src={'http://localhost:5000/uploads/project/' + obj.photo || '/images/default-event.jpg'}

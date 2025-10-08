@@ -6,7 +6,7 @@ function EventsPage() {
     const [eventsData, setEventsData] = useState([])
     const [loading, setLoading] = useState(true)
     
-    useEffect(() => { 
+    useEffect(() => {
         async function fetchEvents() {
             try {
                 const response = await fetch(`http://127.0.0.1:5000/project`)
@@ -33,7 +33,7 @@ function EventsPage() {
                 <h1>Мероприятия</h1>
 
                 <div className='events-container'>
-                    {loading ? (
+                    { loading ? (
                         <p>Загрузка...</p>
                     ) : eventsData ? (
                         eventsData.map(o => {
