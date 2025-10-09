@@ -1,8 +1,35 @@
 import './Home.css';
+import { useState, useEffect } from 'react'
 import team from '../../assets/team.svg';
 import vk from '../../assets/vk.svg';
 import tg from '../../assets/tg.svg';
+
+
 function HomePage() {
+    const [images, setImages] = useState([])
+    const [loading, setLoading] = useState(true)
+    
+    useEffect(() => {
+        async function fetchImages() {
+            try {
+                const response = await fetch(`http://127.0.0.1:5000/manager/images`)
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`)
+                }
+                
+                const data = await response.json()
+                console.log(data)
+                setImages(data)
+            } catch (error) {
+                console.error('Ошибка загрузки данных:', error)
+            } finally {
+                setLoading(false)
+            }
+        }
+        fetchImages()
+    }, [])
+
     return (
         <div className="home-page">
             <div className="content">
@@ -30,10 +57,29 @@ function HomePage() {
 
                         <div className="members-section">
                             <div className="avatars">
-                                <img src="/images/member1.jpg" alt="M1" className="avatar" />
-                                <img src="/images/member2.jpg" alt="M2" className="avatar" />
-                                <img src="/images/member3.jpg" alt="M3" className="avatar" />
-                                <img src="/images/member4.jpg" alt="M4" className="avatar" />
+                                {
+                                    loading ? (
+                                        <>
+                                            <img src="/images/member1.jpg" alt="M1" className="avatar" />
+                                            <img src="/images/member2.jpg" alt="M2" className="avatar" />
+                                            <img src="/images/member3.jpg" alt="M3" className="avatar" />
+                                            <img src="/images/member4.jpg" alt="M4" className="avatar" />
+                                        </>
+                                    ) : images ? (
+                                        images.map(el => {
+                                            console.log(el)
+                                            return <img src={'http://localhost:5000/uploads/manager/' + el} className="avatar"/>
+                                        })
+                                    ) : (
+                                        <>
+                                            <img src="/images/member1.jpg" alt="M1" className="avatar" />
+                                            <img src="/images/member2.jpg" alt="M2" className="avatar" />
+                                            <img src="/images/member3.jpg" alt="M3" className="avatar" />
+                                            <img src="/images/member4.jpg" alt="M4" className="avatar" />
+                                        </>
+                                    )
+                                }
+                                
                             </div>
                             {/* <p className="member-count">{members.length}+ Участников</p> */}
                             <p className="member-count"> 100+ Участников</p>
