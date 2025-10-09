@@ -1,136 +1,192 @@
 .event-card {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  margin: 1rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 36px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0rem 0rem;
 }
 
 .event-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.event-badge {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background-color: #ff5252;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 50px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  z-index: 1;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .event-image {
-  width: 100%;
-  /* height: 200px; */
-  overflow: hidden;
+    width: 100%;
+    border: 6px solid #f0f0f0;
+    border-radius: 36px 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-image-small {
+    height: 100%;
 }
 
 .event-thumbnail {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 36px 36px 0 0;
+    object-fit: cover;
 }
 
-.event-card:hover .event-thumbnail {
-  transform: scale(1.05);
+.event-badge {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background-color: #ff5252;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 1;
 }
 
 .event-content {
-  padding: 1.5rem;
+    position: relative;
+    /* padding: 1.5rem; */
+}
+
+.btn-event-expand {
+    position: absolute;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+}
+
+.btn-event-expand-large {
+    position: relative;
+    margin-top: 90%;
+    margin-left: 85%;
+    /* bottom: 24px; */
+    /* right: 15px; */
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    background: none;
+    background-image: url('../../assets/arrow-icon.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 10;
+}
+.btn-event-expand-small {
+    top: 24px;
+    right: 24px;
+    border: none;
+    background: none;
+    border-radius: 50%;
+    background-image: url('../../assets/arrow-icon-dashed.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.event-card-large .event-content {
+    padding: 1rem;
+}
+
+.event-card-large .event-title {
+    font-size: 1.5rem;
+}
+
+.event-card:hover .event-thumbnail {
+    transform: scale(1.05);
+}
+
+.event-content {
+    padding: 1.5rem;
 }
 
 .event-title {
-  font-size: 1.3rem;
-  margin-top: 0;
-  margin-bottom: 1rem;
-  color: #333;
-  font-weight: 600;
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #0035A4;
+    font-weight: 600;
 }
 
 .event-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
 }
 
 .event-detail {
-  display: flex;
-  align-items: center;
-  font-size: 0.9rem;
-  color: #555;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #555;
 }
 
 .event-icon {
-  margin-right: 5px;
+    margin-right: 5px;
 }
 
 .event-description {
-  color: #666;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
 }
 
 .event-actions {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
-.btn-more, .btn-register {
-  padding: 8px 16px;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-decoration: none;
-  display: inline-block;
-  text-align: center;
+.btn-more,
+.btn-register {
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
 }
 
 .btn-more {
-  background-color: transparent;
-  border: 1px solid #0066cc;
-  color: #0066cc;
+    background-color: transparent;
+    border: 1px solid #0066cc;
+    color: #0066cc;
 }
 
 .btn-more:hover {
-  background-color: rgba(0, 102, 204, 0.1);
+    background-color: rgba(0, 102, 204, 0.1);
 }
 
 .btn-register {
-  background-color: #0066cc;
-  color: white;
-  border: none;
+    background-color: #0066cc;
+    color: white;
+    border: none;
 }
 
 .btn-register:hover {
-  background-color: #0055aa;
+    background-color: #0055aa;
 }
 
 .event-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .event-tag {
-  background-color: rgba(0, 102, 204, 0.1);
-  color: #0066cc;
-  padding: 4px 10px;
-  border-radius: 50px;
-  font-size: 0.8rem;
+    background-color: rgba(0, 102, 204, 0.1);
+    color: #0066cc;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.8rem;
 }
 
 .event-tag-more-container {
@@ -138,157 +194,168 @@
     padding-right: 5px;
     background-color: rgba(0, 102, 204, 0.1);
     border-radius: 50px;
-  position: relative;
+    position: relative;
 }
 
 .event-tag-more {
-  border-radius: 50px;
-  font-size: 0.8rem;
-  color: #555;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: #555;
 }
 
 .event-card.expanded .event-description {
-  max-height: none;
+    max-height: none;
 }
 
 .event-detail-modal {
-  color: #333;
-  z-index: 0;
+    color: #333;
+    z-index: 0;
 }
 
 .event-modal-header {
-  margin-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .event-modal-image {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
 }
 
 .event-modal-title {
-  margin: 0 0 1rem;
-  font-size: 2rem;
-  color: #222;
-  padding-right: 30px; 
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    color: #222;
+    padding-right: 30px;
 }
 
 .event-modal-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  padding: 1rem;
-  background-color: #f9f9f9;
-  border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
 }
 
 .event-modal-meta-item {
-  display: flex;
-  align-items: center;
-  margin-right: 1.5rem;
+    display: flex;
+    align-items: center;
+    margin-right: 1.5rem;
 }
 
 .event-modal-icon {
-  margin-right: 8px;
-  font-size: 1.2rem;
+    margin-right: 8px;
+    font-size: 1.2rem;
 }
 
 .event-modal-label {
-  font-weight: 600;
-  margin-right: 8px;
-  color: #555;
+    font-weight: 600;
+    margin-right: 8px;
+    color: #555;
 }
 
 .event-modal-section {
-  margin-bottom: 2rem;
+    margin-bottom: 2rem;
 }
 
 .modal-section-title {
-  margin: 0 0 1rem;
-  font-size: 1.3rem;
-  color: #333;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 0.5rem;
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
 }
 
 .event-modal-description p {
-  margin-bottom: 1rem;
-  line-height: 1.6;
-  color: #444;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: #444;
 }
 
 .event-modal-registration {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 2rem 0;
-  padding: 1.5rem;
-  background-color: #f0f7ff;
-  border-radius: 8px;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: #f0f7ff;
+    border-radius: 8px;
+    text-align: center;
 }
 
 .btn-register {
-  display: inline-block;
-  padding: 12px 24px;
-  background-color: #0066cc;
-  color: white;
-  border-radius: 50px;
-  font-size: 1rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: all 0.2s;
-  margin-bottom: 1rem;
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #0066cc;
+    color: white;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-bottom: 1rem;
 }
 
 .btn-register:hover {
-  background-color: #0055aa;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #0055aa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .registration-hint {
-  margin: 0;
-  color: #666;
-  font-size: 0.9rem;
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
 }
 
 .event-modal-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
 }
 
 .event-modal-tag {
-  background-color: rgba(0, 102, 204, 0.1);
-  color: #0066cc;
-  padding: 6px 12px;
-  border-radius: 50px;
-  font-size: 0.9rem;
+    background-color: rgba(0, 102, 204, 0.1);
+    color: #0066cc;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.9rem;
 }
 
 @media (max-width: 576px) {
-  .event-modal-meta {
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-  
-  .event-modal-title {
-    font-size: 1.5rem;
-  }
+    .event-modal-meta {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .event-modal-title {
+        font-size: 1.5rem;
+    }   
+    .event-card-large .event-title {
+        font-size: 0.95rem;
+        width: 90%;
+        padding-left: 5px;
+    }
+    .btn-event-expand-large {
+        width: 40px;
+        height: 40px;
+        bottom: 15px;
+        right: 10px;
+    }
 }
 
 @media (max-width: 768px) {
-  .event-card {
-    max-width: 100%;
-    margin: 1rem 0;
-  }
-  
-  .event-details {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
+    .event-card {
+        max-width: 100%;
+        margin: 1rem 0;
+    }
+
+    .event-details {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
 }

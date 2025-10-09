@@ -43,6 +43,8 @@ function Header() {
                                 <span>Главная</span>
                             </NavLink>
                         </li>
+
+                        {/* TODO: pages for news and projects */}
                         {/* <li className="nav-item"> */}
                         {/*     <NavLink to="/news"  */}
                         {/*         className={({ isActive }) => isActive ? "active" : ""}  */}
@@ -57,6 +59,7 @@ function Header() {
                         {/*         <span>Проекты</span> */}
                         {/*     </NavLink> */}
                         {/* </li> */}
+
                         <li className="nav-item">
                             <NavLink to="/events"
                                 className={({ isActive }) => isActive ? "active" : ""}

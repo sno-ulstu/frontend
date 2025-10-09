@@ -1,102 +1,84 @@
 import { useState } from 'react';
-import PropTypes from 'prop-types';
+import { useParams } from 'react-router-dom';
+import { API_URL } from '../../config/api';
 import Modal from '../Modal/Modal';
 import './EventCard.css';
 
 function EventCard({
-    title,
-    description,
-    date,
-    time,
-    location,
-    registrationLink,
-    image,
-    tags,
-    isNew
+    obj,
+    size
 }) {
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    console.log(useParams().id)
+    const [isModalOpen, setIsModalOpen] = useState((useParams().id && useParams().id == obj.id) || false)
 
-    const shortDescription = description.length > 100
-        ? `${description.substring(0, 100)}...`
-        : description;
+    const getShortDescription = () => {
+        if (!description) return '';
 
+        const limit = size === 'large' ? 200 : 100;
+        return description.length > limit
+            ? `${description.substring(0, limit)}...`
+            : description;
+    };
+    const date = new Date(obj.date_time).toLocaleDateString('ru-RU')
+    const time = new Date(obj.date_time).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+
+    const getPhotoUrl = (photoSrc) => {
+        if (!photoSrc) return '/images/default-avatar.jpg';
+
+        if (photoSrc.startsWith('http') || photoSrc.startsWith('data:')) {
+            return photoSrc;
+        }
+
+        return `${API_URL}/uploads/project/${photoSrc}`;
+    };
 
     return (
         <>
-            <div className="event-card">
-                {isNew && <span className="event-badge">Новое</span>}
+            <div className={`event-card event-card-${size}`}>
 
-                <div className="event-image">
+                {/* TODO: badge for new events */}
+                {/* {isNew && <span className="event-badge">Новое</span>} */}
+
+                <div className={`event-image event-image-${size}`}>
                     <img
-                        src={image || '/images/default-event.jpg'}
-                        alt={title}
+                        src={getPhotoUrl(obj.photo)}
+                        alt={obj.title}
                         className="event-thumbnail"
                     />
+
+                    {size === 'small' && (<button
+                        className={`btn-event-expand btn-event-expand-small`}
+                        onClick={() => setIsModalOpen(true)}
+                        aria-label="Подробнее"
+                    >
+                    </button>)}
                 </div>
 
-                <div className="event-content">
-                    <h3 className="event-title">{title}</h3>
-
-                    <div className="event-details">
-                        {date && (
-                            <div className="event-detail">
-                                <span className="event-icon">🗓</span>
-                                <span>{date}</span>
-                            </div>
-                        )}
-
-                        {time && (
-                            <div className="event-detail">
-                                <span className="event-icon">🕟</span>
-                                <span>{time}</span>
-                            </div>
-                        )}
-                    </div>
-
-                    <p className="event-description">
-                        {shortDescription}
-                    </p>
-
-                    <div className="event-actions">
-                        <button
-                            className="btn-more"
-                            onClick={() => setIsModalOpen(true)}
-                        >
-                            Подробнее
-                        </button>
-                    </div>
-
-                    {tags && tags.length > 0 && (
-                        <div className="event-tags">
-                            {tags.slice(0, 2).map((tag, index) => (
-                                <span key={index} className="event-tag">
-                                    {tag}
-                                </span>
-                            ))}
-                            {tags.length > 1 && (
-                                <div className="event-tag-more-container">
-                                    <span className="event-tag-more">+{tags.length - 2}</span>
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </div>
+                {size === 'large' && (<div className="event-content">
+                    <h3 className="event-title">{obj.title}</h3>
+                    <button
+                        className={`btn-event-expand btn-event-expand-large`}
+                        onClick={() => setIsModalOpen(true)}
+                        aria-label="Подробнее"
+                    >
+                    </button>
+                </div>)}
             </div>
 
             <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
                 <div className="event-detail-modal">
                     <div className="event-modal-header">
                         <img
-                            src={image || '/images/default-event.jpg'}
-                            alt={title}
+                            src={getPhotoUrl(obj.photo)}
+                            alt={obj.title}
                             className="event-modal-image"
                         />
 
-                        <h2 className="event-modal-title">{title}</h2>
+                        <h2 className="event-modal-title">{obj.title}</h2>
                     </div>
 
                     <div className="event-modal-meta">
-                        {date && (
+                        {obj.date_time && (
                             <div className="event-modal-meta-item">
                                 <span className="event-modal-icon">🗓</span>
                                 <span className="event-modal-label">Дата:</span>
@@ -104,7 +86,7 @@ function EventCard({
                             </div>
                         )}
 
-                        {time && (
+                        {obj.date_time && (
                             <div className="event-modal-meta-item">
                                 <span className="event-modal-icon">🕟</span>
                                 <span className="event-modal-label">Время:</span>
@@ -112,11 +94,11 @@ function EventCard({
                             </div>
                         )}
 
-                        {location && (
+                        {obj.location && (
                             <div className="event-modal-meta-item">
                                 <span className="event-modal-icon">🚩</span>
                                 <span className="event-modal-label">Место:</span>
-                                <span className="event-modal-value">{location}</span>
+                                <span className="event-modal-value">{obj.location}</span>
                             </div>
                         )}
                     </div>
@@ -124,58 +106,44 @@ function EventCard({
                     <div className="event-modal-section">
                         <h3 className="modal-section-title">Описание</h3>
                         <div className="event-modal-description">
-                            {description.split('\n\n').map((paragraph, index) => (
+                            {obj.description.split('\n\n').map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
                             ))}
                         </div>
                     </div>
 
-                    {registrationLink && (
-                        <div className="event-modal-registration">
-                            <a
-                                href={registrationLink}
-                                className="btn-register"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Зарегистрироваться
-                            </a>
-                            <p className="registration-hint">
-                                Для участия необходима предварительная регистрация
-                            </p>
-                        </div>
-                    )}
+                    {/* TODO: registration link in backend */}
+                    {/* {obj.registrationLink && ( */}
+                    {/*     <div className="event-modal-registration"> */}
+                    {/*         <a */}
+                    {/*             href={registrationLink} */}
+                    {/*             className="btn-register" */}
+                    {/*             target="_blank" */}
+                    {/*             rel="noopener noreferrer" */}
+                    {/*         > */}
+                    {/*             Зарегистрироваться */}
+                    {/*         </a> */}
+                    {/*         <p className="registration-hint"> */}
+                    {/*             Для участия необходима предварительная регистрация */}
+                    {/*         </p> */}
+                    {/*     </div> */}
+                    {/* )} */}
 
-                    {tags && tags.length > 0 && (
-                        <div className="event-modal-tags">
-                            {tags.map((tag, index) => (
-                                <span key={index} className="event-modal-tag">
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
-                    )}
+                    {/* TODO: tags in backend */}
+                    {/* {obj.tags && obj.tags.length > 0 && ( */}
+                    {/*     <div className="event-modal-tags"> */}
+                    {/*         {tags.map((tag, index) => ( */}
+                    {/*             <span key={index} className="event-modal-tag"> */}
+                    {/*                 {tag} */}
+                    {/*             </span> */}
+                    {/*         ))} */}
+                    {/*     </div> */}
+                    {/* )} */}
+
                 </div>
             </Modal>
         </>
     );
 }
-
-EventCard.propTypes = {
-    title: PropTypes.string.isRequired,
-    description: PropTypes.string.isRequired,
-    date: PropTypes.string,
-    time: PropTypes.string,
-    location: PropTypes.string,
-    registrationLink: PropTypes.string,
-    image: PropTypes.string,
-    tags: PropTypes.arrayOf(PropTypes.string),
-    isNew: PropTypes.bool
-};
-
-EventCard.defaultProps = {
-    tags: [],
-    isNew: false
-};
 
 export default EventCard;
