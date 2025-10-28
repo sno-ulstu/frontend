@@ -1,7 +1,8 @@
 FROM node:22-slim AS builder
 
-ARG API_URL=http://backend:5000
-ENV VITE_API_URL=$API_URL
+# ARG API_URL=http://backend:5000
+# ENV VITE_API_URL=$API_URL
+# ENV VITE_API_TOKEN=
 
 WORKDIR /app
 COPY ./package*.json ./
@@ -10,7 +11,8 @@ COPY . .
 RUN npm run build
 
 FROM nginx:1.25-alpine
-COPY --from=builder /app/build /usr/share/nginx/html
+# ENV VITE_API_URL=
+COPY --from=builder /app/dist /usr/share/nginx/html
 COPY default.conf.template /etc/nginx/templates/default.conf.template
 EXPOSE 80
 

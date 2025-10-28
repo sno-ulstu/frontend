@@ -84,6 +84,7 @@ function HomePage() {
                     />
                   </>
                 ) : (
+                  Array.isArray(images) &&
                   images.map((el, index) => (
                     <img
                       key={index}
@@ -99,8 +100,8 @@ function HomePage() {
                 {loading
                   ? "Загрузка..."
                   : !images || images.length === 0
-                  ? "4+ Участников"
-                  : `${images.length}+ Участников`}
+                    ? "4+ Участников"
+                    : `${images.length}+ Участников`}
               </p>
             </div>
           </div>

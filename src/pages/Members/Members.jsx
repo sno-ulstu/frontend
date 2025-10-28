@@ -62,6 +62,7 @@ function MembersPage() {
           {loading ? (
             <p>Загрузка...</p>
           ) : membersdata && membersdata.length > 0 ? (
+            Array.isArray(membersdata) &&
             membersdata.map((o) => {
               return <MemberCard key={o.id} obj={o} />;
             })

@@ -59,7 +59,7 @@ function MemberCard({ obj }) {
                 )}
                 {obj.vk && (
                   <a
-                    href={obj.vk}
+                    href={`https://vk.com/${obj.vk}`}
                     className="contact-link"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -125,7 +125,7 @@ function MemberCard({ obj }) {
                 )}
                 {obj.vk && (
                   <a
-                    href={obj.vk}
+                    href={`https://vk.com/${obj.vk}`}
                     className="modal-contact-item"
                     target="_blank"
                     rel="noopener noreferrer"

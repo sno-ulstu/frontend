@@ -67,6 +67,7 @@ function EventsPage() {
           {loading ? (
             <p>Загрузка...</p>
           ) : eventsData && eventsData.length > 0 ? (
+            Array.isArray(eventsData) &&
             eventsData.map((o, i) => {
               return (
                 <EventCard
