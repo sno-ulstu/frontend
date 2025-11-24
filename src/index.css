@@ -9,6 +9,8 @@
 
     color-scheme: light dark;
     color: rgba(255, 255, 255, 0.87);
+    background: transparent;
+    background-color: transparent;
     /* background: url('./assets/bg.svg');
     background-repeat: no-repeat;
     background-size: cover;
@@ -33,7 +35,9 @@ body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background: url('./assets/bg.svg');
+    /* background: url('./assets/bg.svg'); */
+    background: transparent;
+    background-color: transparent;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;

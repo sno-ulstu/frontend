@@ -19,19 +19,19 @@
   border-radius: 12px;
 }
 
-.form-group {
+.admin-form .form-group {
   margin-bottom: 1.5rem;
 }
 
-.form-group label {
+.admin-form .form-group label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
   color: #444;
 }
 
-.form-group input,
-.form-group textarea {
+.admin-form .form-group input,
+.admin-form .form-group textarea {
   width: 100%;
   padding: 0.8rem;
   border: 1px solid #ddd;
@@ -39,7 +39,7 @@
   font-size: 1rem;
 }
 
-.form-group textarea {
+.admin-form .form-group textarea {
   resize: vertical;
 }
 

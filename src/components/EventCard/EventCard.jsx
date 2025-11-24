@@ -1,148 +1,174 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
-import { API_URL } from '../../config/api';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { Calendar, Clock, MapPin, FileText } from 'lucide-react';
+import { getPhotoUrl } from '../../services/utils';
 import Modal from '../Modal/Modal';
 import './EventCard.css';
 
-function EventCard({
-    obj,
-    size
-}) {
-    console.log(useParams().id)
-    const [isModalOpen, setIsModalOpen] = useState((useParams().id && useParams().id == obj.id) || false)
+const springValues = {
+    damping: 30,
+    stiffness: 100,
+    mass: 2
+};
 
-    const getShortDescription = () => {
-        if (!description) return '';
+function EventCard({ obj, size }) {
+    const ref = useRef(null);
+    const [isModalOpen, setIsModalOpen] = useState((useParams().id && useParams().id == obj.id) || false);
 
-        const limit = size === 'large' ? 200 : 100;
-        return description.length > limit
-            ? `${description.substring(0, limit)}...`
-            : description;
-    };
-    const date = new Date(obj.date_time).toLocaleDateString('ru-RU')
-    const time = new Date(obj.date_time).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+    const rotateX = useSpring(useMotionValue(0), springValues);
+    const rotateY = useSpring(useMotionValue(0), springValues);
+    const scale = useSpring(1, springValues);
+    const tooltipOpacity = useSpring(0);
+    const [lastY, setLastY] = useState(0);
 
-    const getPhotoUrl = (photoSrc) => {
-        if (!photoSrc) return '/images/default-avatar.jpg';
+    const date = new Date(obj.date_time).toLocaleDateString('ru-RU');
+    const time = new Date(obj.date_time).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
-        if (photoSrc.startsWith('http') || photoSrc.startsWith('data:')) {
-            return photoSrc;
-        }
+    const photoFolder = "project";
 
-        return `${API_URL}/uploads/project/${photoSrc}`;
-    };
+    function handleMouse(e) {
+        if (!ref.current) return;
+
+        const rect = ref.current.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left - rect.width / 2;
+        const offsetY = e.clientY - rect.top - rect.height / 2;
+
+        const rotationX = (offsetY / (rect.height / 2)) * -14;
+        const rotationY = (offsetX / (rect.width / 2)) * 14;
+
+        rotateX.set(rotationX);
+        rotateY.set(rotationY);
+
+        x.set(e.clientX - rect.left);
+        y.set(e.clientY - rect.top);
+
+        const velocityY = offsetY - lastY;
+        setLastY(offsetY);
+    }
+
+    function handleMouseEnter() {
+        scale.set(size === 'large' ? 1.05 : 1.03);
+        tooltipOpacity.set(1);
+    }
+
+    function handleMouseLeave() {
+        tooltipOpacity.set(0);
+        scale.set(1);
+        rotateX.set(0);
+        rotateY.set(0);
+    }
 
     return (
-        <>
-            <div className={`event-card event-card-${size}`}>
+      <>
+        <div
+          ref={ref}
+          className={`event-card-container event-card-container-${size}`}
+          onMouseMove={handleMouse}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
+          <motion.div
+            className={`event-card event-card-${size}`}
+            style={{
+              rotateX,
+              rotateY,
+              scale,
+              transformStyle: "preserve-3d",
+            }}
+          >
+            <div className={`event-image event-image-${size}`}>
+              <img
+                src={getPhotoUrl(obj.photo, photoFolder)}
+                alt={obj.title}
+                className="event-thumbnail"
+              />
 
-                {/* TODO: badge for new events */}
-                {/* {isNew && <span className="event-badge">Новое</span>} */}
-
-                <div className={`event-image event-image-${size}`}>
-                    <img
-                        src={getPhotoUrl(obj.photo)}
-                        alt={obj.title}
-                        className="event-thumbnail"
-                    />
-
-                    {size === 'small' && (<button
-                        className={`btn-event-expand btn-event-expand-small`}
-                        onClick={() => setIsModalOpen(true)}
-                        aria-label="Подробнее"
-                    >
-                    </button>)}
-                </div>
-
-                {size === 'large' && (<div className="event-content">
-                    <h3 className="event-title">{obj.title}</h3>
-                    <button
-                        className={`btn-event-expand btn-event-expand-large`}
-                        onClick={() => setIsModalOpen(true)}
-                        aria-label="Подробнее"
-                    >
-                    </button>
-                </div>)}
+              <button
+                className={`btn-event-expand btn-event-expand-${size}`}
+                onClick={() => setIsModalOpen(true)}
+                aria-label="Подробнее"
+              />
             </div>
 
-            <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                <div className="event-detail-modal">
-                    <div className="event-modal-header">
-                        <img
-                            src={getPhotoUrl(obj.photo)}
-                            alt={obj.title}
-                            className="event-modal-image"
-                        />
+            {size === "large" && (
+              <div className="event-content">
+                <h3 className="event-title">{obj.title}</h3>
+              </div>
+            )}
+          </motion.div>
 
-                        <h2 className="event-modal-title">{obj.title}</h2>
-                    </div>
+          {/* Tooltip */}
+          <motion.div
+            className="event-tooltip"
+            style={{
+              x,
+              y,
+              opacity: tooltipOpacity,
+            }}
+          >
+            Нажми для подробностей
+          </motion.div>
+        </div>
 
-                    <div className="event-modal-meta">
-                        {obj.date_time && (
-                            <div className="event-modal-meta-item">
-                                <span className="event-modal-icon">🗓</span>
-                                <span className="event-modal-label">Дата:</span>
-                                <span className="event-modal-value">{date}</span>
-                            </div>
-                        )}
+        <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+          <div className="event-detail-modal">
+            <div className="event-modal-header">
+              <img
+                src={getPhotoUrl(obj.photo, photoFolder)}
+                alt={obj.title}
+                className="event-modal-image"
+              />
+              <h2 className="event-modal-title">{obj.title}</h2>
+            </div>
 
-                        {obj.date_time && (
-                            <div className="event-modal-meta-item">
-                                <span className="event-modal-icon">🕟</span>
-                                <span className="event-modal-label">Время:</span>
-                                <span className="event-modal-value">{time}</span>
-                            </div>
-                        )}
-
-                        {obj.location && (
-                            <div className="event-modal-meta-item">
-                                <span className="event-modal-icon">🚩</span>
-                                <span className="event-modal-label">Место:</span>
-                                <span className="event-modal-value">{obj.location}</span>
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="event-modal-section">
-                        <h3 className="modal-section-title">Описание</h3>
-                        <div className="event-modal-description">
-                            {obj.description.split('\n\n').map((paragraph, index) => (
-                                <p key={index}>{paragraph}</p>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* TODO: registration link in backend */}
-                    {/* {obj.registrationLink && ( */}
-                    {/*     <div className="event-modal-registration"> */}
-                    {/*         <a */}
-                    {/*             href={registrationLink} */}
-                    {/*             className="btn-register" */}
-                    {/*             target="_blank" */}
-                    {/*             rel="noopener noreferrer" */}
-                    {/*         > */}
-                    {/*             Зарегистрироваться */}
-                    {/*         </a> */}
-                    {/*         <p className="registration-hint"> */}
-                    {/*             Для участия необходима предварительная регистрация */}
-                    {/*         </p> */}
-                    {/*     </div> */}
-                    {/* )} */}
-
-                    {/* TODO: tags in backend */}
-                    {/* {obj.tags && obj.tags.length > 0 && ( */}
-                    {/*     <div className="event-modal-tags"> */}
-                    {/*         {tags.map((tag, index) => ( */}
-                    {/*             <span key={index} className="event-modal-tag"> */}
-                    {/*                 {tag} */}
-                    {/*             </span> */}
-                    {/*         ))} */}
-                    {/*     </div> */}
-                    {/* )} */}
-
+            <div className="event-modal-meta">
+              {obj.date_time && (
+                <div className="event-modal-meta-item">
+                  <span className="event-modal-icon">
+                    <Calendar size={18} />
+                  </span>
+                  <span className="event-modal-label">Дата:</span>
+                  <span className="event-modal-value">{date}</span>
                 </div>
-            </Modal>
-        </>
+              )}
+
+              {obj.date_time && (
+                <div className="event-modal-meta-item">
+                  <span className="event-modal-icon">
+                    <Clock size={18} />
+                  </span>
+                  <span className="event-modal-label">Время:</span>
+                  <span className="event-modal-value">{time}</span>
+                </div>
+              )}
+
+              {obj.location && (
+                <div className="event-modal-meta-item">
+                  <span className="event-modal-icon">
+                    <MapPin size={18} />
+                  </span>
+                  <span className="event-modal-label">Место:</span>
+                  <span className="event-modal-value">{obj.location}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="event-modal-section">
+              <h3 className="modal-section-title">
+                <FileText size={24} /> Описание
+              </h3>
+              <div className="event-modal-description">
+                {obj.description.split("\n\n").map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Modal>
+      </>
     );
 }
 

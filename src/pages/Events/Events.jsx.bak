@@ -1,0 +1,145 @@
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import EventCard from "../../components/EventCard/EventCard";
+import TitledCard from "../../components/TitledCard/TitledCard";
+import { apiService } from "../../services/api";
+import { API_URL } from "../../config/api";
+import "./Events.css";
+
+function EventsPage() {
+  const [eventsData, setEventsData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchEvents() {
+      try {
+        const response = await apiService.getEvents();
+
+        setEventsData(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки данных:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchEvents();
+  }, []);
+
+  const pageVariants = {
+    initial: { opacity: 0, x: "-100vw" }, // Начальная позиция (до входа)
+    in: { opacity: 1, x: 0 },             // Анимация входа
+    out: { opacity: 0, x: "100vw" },       // Анимация выхода
+  };
+
+  const pageTransition = {
+    type: "tween",
+    ease: "easeInOut",
+    duration: 0.6 // ⭐ Длительность анимации выхода, например, 600ms
+  };
+//   const sampleEvent1 = {
+//     title: "Участвуй в научной-популярной игре «Извилина»",
+//     description: `Хочешь интересно провести время, познакомиться с новыми людьми и проверить свои знания?
+// Студенческое научное сообщество приглашает тебя на игру «Извилина»!
+
+// Это игра, где встречаются наука, логика и веселье. Каждый вопрос — новая возможность проявить смекалку и блеснуть эрудицией.
+
+// Участие командное! А если нет команды, то в регистрации ставь галочку «Я ищу команду»
+
+// Мероприятие проводится в рамках субсидии из федерального бюджета образовательным организациям высшего образования на реализацию мероприятий, направленных на поддержку студенческих научных сообществ`,
+//     date_time: "16.10.2024 16:00:00.000Z",
+//     location: "Точка кипения УлГТУ",
+//     registrationLink: "https://forms.yandex.ru/cloud/68da...",
+//     photo: "project_1760026689918.jpg",
+//     tags: ["Квиз", "Извилина", "СНСУлГТУ"],
+//     isNew: true,
+//   };
+
+//   const sampleEvent2 = {
+//     title: "Участвуй в научной-популярной игре «Извилина»",
+//     description: `Хочешь интересно провести время, познакомиться с новыми людьми и проверить свои знания?
+// Студенческое научное сообщество приглашает тебя на игру «Извилина»!
+
+// Это игра, где встречаются наука, логика и веселье. Каждый вопрос — новая возможность проявить смекалку и блеснуть эрудицией.
+
+// Участие командное! А если нет команды, то в регистрации ставь галочку «Я ищу команду»
+
+// Мероприятие проводится в рамках субсидии из федерального бюджета образовательным организациям высшего образования на реализацию мероприятий, направленных на поддержку студенческих научных сообществ`,
+//     date_time: "16.10.2024 16:00:00.000Z",
+//     location: "Точка кипения УлГТУ",
+//     registrationLink: "https://forms.yandex.ru/cloud/68da...",
+//     photo: "project_1760026689918.jpg",
+//     tags: ["Квиз", "Извилина", "СНСУлГТУ"],
+//     isNew: true,
+//   };
+
+  const getPhotoUrl = (photoSrc) => {
+        if (!photoSrc) return '/images/default-avatar.jpg';
+
+        if (photoSrc.startsWith('http') || photoSrc.startsWith('data:')) {
+            return photoSrc;
+        }
+
+        return `${API_URL}/uploads/project/${photoSrc}`;
+    };
+
+  return (
+    <motion.div
+      className="events-page"
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+      transition={pageTransition}
+    >
+    <div className="events-page">
+      <div className="content">
+        <h1>Мероприятия</h1>
+
+        <div className="events-container">
+          {loading ? (
+            <p>Загрузка...</p>
+          ) : eventsData && eventsData.length > 0 ? (
+            Array.isArray(eventsData) &&
+            eventsData.map((o, i) => {
+              return (
+                <>
+                <TitledCard
+                  imageSrc={getPhotoUrl(o.photo)}
+                  altText={o.title}
+                  captionText={o.title}
+                  containerHeight="300px"
+                  containerWidth="300px"
+                  imageHeight="300px"
+                  imageWidth="300px"
+                  rotateAmplitude={12}
+                  scaleOnHover={1.2}
+                  showMobileWarning={false}
+                  showTooltip={true}
+                  displayOverlayContent={true}
+                  overlayContent={
+                    <p className="tilted-card-demo-text">
+                      {o.title}
+                    </p>
+                  }
+                />
+                <EventCard
+                  obj={o}
+                  key={o.id}
+                  size={i === 0 ? "large" : "small"}
+                />
+                </>
+              );
+            })
+          ) : (
+            <>
+              <p>Мероприятия не найдены.</p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </motion.div>
+  );
+}
+
+export default EventsPage;

@@ -34,6 +34,11 @@ api.interceptors.request.use(
 // );
 
 export const apiService = {
+  homePageContent: () => api.get("/api/homepage/content"),
+  getStatistics: () => api.get("/api/statistics"),
+  getActivities: () => api.get("/api/activities"),
+  getTargetAudience: () => api.get("/api/target-audience"),
+
   login: (username, password) =>
     api.post("/api/admin/login", { name: username, password: password }),
   verifyToken: () => api.get("/api/admin/verify"),

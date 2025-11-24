@@ -18,19 +18,19 @@
   border-radius: 12px;
 }
 
-.form-group {
+.admin-form .form-group {
   margin-bottom: 1.5rem;
 }
 
-.form-group label {
+.admin-form .form-group label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
   color: #444;
 }
 
-.form-group input,
-.form-group textarea {
+.admin-form .form-group input,
+.admin-form .form-group textarea {
   width: 100%;
   padding: 0.8rem;
   color: #333;
@@ -40,13 +40,13 @@
   font-size: 1rem;
 }
 
-.form-group input:focus {
+.admin-form .form-group input:focus {
     border-color: #2673ff;
     outline: none;
     box-shadow: 0 0 5px rgba(38, 115, 255, 0.3);
 }
 
-.form-group textarea {
+.admin-form .form-group textarea {
   resize: vertical;
 }
 

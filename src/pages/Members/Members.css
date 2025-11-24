@@ -1,32 +1,89 @@
+/* .members-page {
+  min-height: 100vh;
+  padding: 6rem 2rem 4rem;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+} */
+
 .members-page {
-  padding: 2rem 1rem;
+  min-height: calc(100vh - 80px); /* Высота viewport минус высота header */
+  padding: 2rem 2rem 4rem; /* Уменьшен верхний padding */
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.members-page::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: transparent;
+    animation: rotate 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .content {
-  max-width: 1200px;
-  margin: 0 auto;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.members-header {
+    text-align: center;
+    margin-bottom: 3rem;
 }
 
 .members-page h1 {
-  color: white;
-  margin-bottom: 2rem;
-  text-align: center;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FFFFFF 0%, #E0E0E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-.members-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); 
-  gap: 2rem;
+.members-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-@media (max-width: 1200px) {
-  .members-container {
-    grid-template-columns: repeat(2, 1fr); 
-  }
+.loading {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.loading p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.3rem;
 }
 
 @media (max-width: 768px) {
-  .members-container {
-    grid-template-columns: 1fr;
-  }
+    .members-page {
+        padding: 5rem 1rem 3rem;
+    }
+
+    .members-description {
+        font-size: 1rem;
+    }
 }

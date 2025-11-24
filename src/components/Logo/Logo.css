@@ -1,0 +1,251 @@
+.animated-logo-container {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+.animated-logo-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Внешнее свечение */
+.logo-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.3) 0%, transparent 70%);
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.logo-glow.active {
+  opacity: 1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Вращающиеся орбиты (закомментировано) */
+/*
+.logo-orbit {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.logo-orbit.active {
+  opacity: 1;
+}
+
+.logo-orbit-0 {
+  width: 80px;
+  height: 80px;
+  border-color: rgba(138, 43, 226, 0.3);
+  animation: rotate0 6s linear infinite;
+}
+
+.logo-orbit-1 {
+  width: 100px;
+  height: 100px;
+  border-color: rgba(138, 43, 226, 0.2);
+  animation: rotate1 8s linear infinite;
+}
+
+.logo-orbit-2 {
+  width: 120px;
+  height: 120px;
+  border-color: rgba(138, 43, 226, 0.1);
+  animation: rotate2 10s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(45deg, #8a2be2, #ff1493);
+  border-radius: 50%;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(138, 43, 226, 0.8);
+}
+*/
+
+/* Основное изображение логотипа */
+.logo-image {
+  height: 60px;
+  width: auto;
+  position: relative;
+  z-index: 2;
+  filter: none;
+  transform: scale(1) rotate(0deg);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo-image.hovered {
+  filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.6)) brightness(1.1);
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* Частицы при наведении */
+.logo-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.logo-particle-1 {
+  /* HSL: Оттенок 170 (Морская волна), Насыщенность 90%, Светлота 55% */
+  background: hsl(170, 90%, 55%); 
+  animation: particle1 2s ease-out infinite;
+}
+.logo-particle-2 {
+  /* HSL: Оттенок 175 (Аква), Насыщенность 90%, Светлота 55% */
+  background: hsl(175, 90%, 55%);
+  animation: particle2 2s ease-out infinite;
+}
+.logo-particle-3 {
+  /* HSL: Оттенок 180 (Чистый Циан), Насыщенность 95%, Светлота 50% */
+  background: hsl(180, 95%, 50%); 
+  animation: particle3 2s ease-out infinite;
+}
+.logo-particle-4 {
+  /* HSL: Оттенок 185 (Голубой), Насыщенность 90%, Светлота 55% */
+  background: hsl(185, 90%, 55%);
+  animation: particle4 2s ease-out infinite;
+}
+.logo-particle-5 {
+  /* HSL: Оттенок 190 (Небесно-голубой), Насыщенность 90%, Светлота 55% */
+  background: hsl(190, 90%, 55%);
+  animation: particle5 2s ease-out infinite;
+}
+.logo-particle-6 {
+  /* HSL: Оттенок 195 (Светло-голубой), Насыщенность 90%, Светлота 60% */
+  background: hsl(195, 90%, 60%);
+  animation: particle6 2s ease-out infinite;
+}
+
+
+/* Анимации */
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 0.6; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.1); 
+  }
+}
+
+/* Анимации вращения орбит (закомментировано) */
+/*
+@keyframes rotate0 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate1 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes rotate2 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+*/
+
+/* Анимации частиц */
+@keyframes particle1 {
+  0% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0); 
+  }
+  20% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(-40px, -30px) scale(1); 
+  }
+}
+
+@keyframes particle2 {
+  0% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0); 
+  }
+  20% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(40px, -35px) scale(1); 
+  }
+}
+
+@keyframes particle3 {
+  0% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0); 
+  }
+  20% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(-30px, 40px) scale(1); 
+  }
+}
+
+@keyframes particle4 {
+  0% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0); 
+  }
+  20% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(35px, 38px) scale(1); 
+  }
+}
+
+@keyframes particle5 {
+  0% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0); 
+  }
+  20% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(0, -45px) scale(1); 
+  }
+}
+
+@keyframes particle6 {
+  0% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0); 
+  }
+  20% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(0, 45px) scale(1); 
+  }
+}

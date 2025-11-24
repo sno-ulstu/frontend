@@ -1,40 +1,37 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { API_URL } from "../../config/api";
+import { Mail, MessageCircle, Send, Target, Users, CircleUserRound } from 'lucide-react';
+import { getPhotoUrl } from "../../services/utils";
 import Modal from "../Modal/Modal";
-import "./MemberCard.css";
 import telegramIcon from "../../assets/tg.svg";
 import vkIcon from "../../assets/vk.svg";
+import "./MemberCard.css";
 
-function MemberCard({ obj }) {
+function MemberCard({ obj, isTopMember }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const getPhotoUrl = (photoSrc) => {
-    if (!photoSrc) return "/images/default-avatar.jpg";
-
-    if (photoSrc.startsWith("http") || photoSrc.startsWith("data:")) {
-      return photoSrc;
-    }
-
-    return `${API_URL}/uploads/manager/${photoSrc}`;
-  };
+  const photoFolder = "manager";
 
   return (
     <>
-      <div className="member-card">
+      <div className={`member-card ${isTopMember ? "top-member" : ""}`}>
         <div className="member-card-inner">
           <div className="member-main-info">
             <div className="member-photo-container">
               <img
-                src={getPhotoUrl(obj.photo)}
+                src={getPhotoUrl(obj.photo, photoFolder)}
                 alt={obj.name}
                 className="member-photo"
               />
+              {isTopMember && <div className="top-badge">⭐ Топ участник</div>}
               <button
                 className="btn-member-toggle"
                 onClick={() => setIsModalOpen(true)}
-                aria-label=""
-              ></button>
+                aria-label="Подробнее"
+              >
+                <CircleUserRound size={18} />
+                {/* <span className="toggle-icon">👤</span> */}
+              </button>
             </div>
 
             <div className="member-basic-details">
@@ -50,11 +47,12 @@ function MemberCard({ obj }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img
+                    <Send size={18} />
+                    {/* <img
                       src={telegramIcon}
                       alt="Telegram"
                       className="contact-icon"
-                    />
+                    /> */}
                   </a>
                 )}
                 {obj.vk && (
@@ -64,7 +62,8 @@ function MemberCard({ obj }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src={vkIcon} alt="VK" className="contact-icon" />
+                    <MessageCircle size={18} />
+                    {/* <img src={vkIcon} alt="VK" className="contact-icon" /> */}
                   </a>
                 )}
               </div>
@@ -78,7 +77,7 @@ function MemberCard({ obj }) {
           <div className="member-modal-header">
             <div className="member-modal-photo-container">
               <img
-                src={getPhotoUrl(obj.photo)}
+                src={getPhotoUrl(obj.photo, photoFolder)}
                 alt={obj.name}
                 className="member-modal-photo"
               />
@@ -108,7 +107,11 @@ function MemberCard({ obj }) {
                     href={`mailto:${obj.email}`}
                     className="modal-contact-item"
                   >
-                    <span className="modal-contact-icon">✉️</span>
+                    <span className="modal-contact-icon">
+                      <Mail size={20} />
+                    </span>
+                    <span className="modal-contact-label">Email:</span>
+                    {/* <span className="modal-contact-icon">✉️</span> */}
                     <span className="modal-contact-value">{obj.email}</span>
                   </a>
                 )}
@@ -119,7 +122,11 @@ function MemberCard({ obj }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="modal-contact-icon">📱</span>
+                    <span className="modal-contact-icon">
+                      <Send size={20} />
+                    </span>
+                    <span className="modal-contact-label">Telegram:</span>
+                    {/* <span className="modal-contact-icon">📱</span> */}
                     <span className="modal-contact-value">@{obj.tg}</span>
                   </a>
                 )}
@@ -130,8 +137,12 @@ function MemberCard({ obj }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="modal-contact-icon">💬</span>
-                    <span className="modal-contact-value">VK</span>
+                    <span className="modal-contact-icon">
+                      <MessageCircle size={20} />
+                    </span>
+                    <span className="modal-contact-label">VK:</span>
+                    {/* <span className="modal-contact-icon">💬</span> */}
+                    <span className="modal-contact-value">@{obj.vk}</span>
                   </a>
                 )}
               </div>
@@ -143,21 +154,45 @@ function MemberCard({ obj }) {
               <h4 className="modal-section-title">
                 Организованные мероприятия
               </h4>
-              <ul className="member-modal-events-list">
-                {obj.director_projects.map((event) => {
-                  return (
-                    <li key={event.id} className="member-modal-event-item">
-                      <Link
-                        to={`/events/${event.id}`}
-                        className="modal-event-link"
-                      >
-                        {event.title}
-                      </Link>
+              <div className="member-modal-events-grid">
+                {obj.director_projects.map((event) => (
+                  <Link
+                    key={event.id}
+                    to={`/events/${event.id}`}
+                    className="modal-event-card"
+                  >
+                    <div className="modal-event-icon">
+                      <Target size={24} />
+                    </div>
+                    {/* <div className="modal-event-icon">🎯</div> */}
+                    <div className="modal-event-info">
+                      <h5 className="modal-event-title">{event.title}</h5>
                       <span className="modal-event-date">{event.date}</span>
-                    </li>
-                  );
-                })}
-              </ul>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {obj.manager_projects && obj.manager_projects.length > 0 && (
+            <div className="member-modal-section">
+              <h4 className="modal-section-title">Участие в мероприятиях</h4>
+              <div className="member-modal-events-grid">
+                {obj.manager_projects.map((event) => (
+                  <Link
+                    key={event.id}
+                    to={`/events/${event.id}`}
+                    className="modal-event-card"
+                  >
+                    <div className="modal-event-icon">🤝</div>
+                    <div className="modal-event-info">
+                      <h5 className="modal-event-title">{event.title}</h5>
+                      <span className="modal-event-date">{event.date}</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
         </div>
