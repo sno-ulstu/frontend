@@ -1,8 +1,8 @@
 import { useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { Calendar, Clock, MapPin, FileText } from 'lucide-react';
-import { getPhotoUrl } from '../../services/utils';
+import { Calendar, Clock, MapPin, FileText, User, Users, Tag } from 'lucide-react';
+import { getPhotoUrl, getRoleLabel } from '../../services/utils';
 import Modal from '../Modal/Modal';
 import './EventCard.css';
 
@@ -27,7 +27,7 @@ function EventCard({ obj, size }) {
     const date = new Date(obj.date_time).toLocaleDateString('ru-RU');
     const time = new Date(obj.date_time).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
-    const photoFolder = "project";
+    const photoFolder = "event";
 
     function handleMouse(e) {
         if (!ref.current) return;
@@ -36,8 +36,8 @@ function EventCard({ obj, size }) {
         const offsetX = e.clientX - rect.left - rect.width / 2;
         const offsetY = e.clientY - rect.top - rect.height / 2;
 
-        const rotationX = (offsetY / (rect.height / 2)) * -14;
-        const rotationY = (offsetX / (rect.width / 2)) * 14;
+        const rotationX = (offsetY / (rect.height / 2)) * -6;
+        const rotationY = (offsetX / (rect.width / 2)) * 6;
 
         rotateX.set(rotationX);
         rotateY.set(rotationY);
@@ -166,6 +166,85 @@ function EventCard({ obj, size }) {
                 ))}
               </div>
             </div>
+            {obj.organizer && (
+              <div className="event-modal-section">
+                <h3 className="modal-section-title">
+                  <User size={24} /> Организатор
+                </h3>
+                <div className="event-organizer">
+                  {obj.organizer.photo && (
+                    <img
+                      src={getPhotoUrl(obj.organizer.photo, "manager")}
+                      alt={obj.organizer.name}
+                      className="organizer-photo"
+                    />
+                  )}
+                  <div className="organizer-info">
+                    <p className="organizer-name">{obj.organizer.name}</p>
+                    <p className="organizer-position">
+                      {getRoleLabel(obj.organizer.position)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Участники */}
+            {obj.managers && obj.managers.length > 0 && (
+              <div className="event-modal-section">
+                <h3 className="modal-section-title">
+                  <Users size={24} /> Участники
+                </h3>
+                <div className="event-managers-grid">
+                  {obj.managers.map((manager) => (
+                    <div key={manager.id} className="manager-card">
+                      {manager.photo && (
+                        <img
+                          src={getPhotoUrl(manager.photo, "manager")}
+                          alt={manager.name}
+                          className="manager-photo"
+                        />
+                      )}
+                      <div className="manager-info">
+                        <p className="manager-name">{manager.name}</p>
+                        <p className="manager-position">
+                          {getRoleLabel(manager.position)}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Теги */}
+            {obj.tags && obj.tags.length > 0 && (
+              <div className="event-modal-section">
+                <h3 className="modal-section-title">
+                  <Tag size={24} /> Теги
+                </h3>
+                <div className="event-tags">
+                  {obj.tags.map((tag) => (
+                    <span key={tag.id} className="event-tag">
+                      {tag.text}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {obj.link && (
+              <div className="event-modal-actions">
+                <a
+                  href={obj.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-event-link"
+                >
+                  Перейти на мероприятие
+                </a>
+              </div>
+            )}
           </div>
         </Modal>
       </>

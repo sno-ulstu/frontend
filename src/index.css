@@ -9,12 +9,6 @@
 
     color-scheme: light dark;
     color: rgba(255, 255, 255, 0.87);
-    background: transparent;
-    background-color: transparent;
-    /* background: url('./assets/bg.svg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed; */
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -35,9 +29,7 @@ body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    /* background: url('./assets/bg.svg'); */
-    background: transparent;
-    background-color: transparent;
+    background-color: rgba(0, 0, 0, 1);
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
@@ -93,15 +85,3 @@ button:focus-visible {
     outline: 4px auto -webkit-focus-ring-color;
 }
 
-/* @media (prefers-color-scheme: light) { 
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-} */

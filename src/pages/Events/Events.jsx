@@ -8,7 +8,6 @@ import ContactForm from "../../components/ContactForm/ContactForm";
 import "./Events.css";
 
 function EventsPage() {
-
   const pageVariants = {
     initial: { opacity: 0, x: "-100vw" },
     in: { opacity: 1, x: 0 },
@@ -20,15 +19,6 @@ function EventsPage() {
     ease: "easeInOut",
     duration: 0.6,
   };
-
-  const [eventsData, setEventsData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filters, setFilters] = useState({
-    status: "all",
-    dateFrom: "",
-    dateTo: "",
-  });
 
   const configEventsFilters = {
     buttonsFilters: [
@@ -53,32 +43,81 @@ function EventsPage() {
     },
   };
 
+  const defaultHeaderText = "Мероприятия";
+  const defaultHeaderDescription =
+    "Здесь ты найдешь все актуальные проекты и мероприятия СНС УлГТУ. \
+     Присоединяйся к действующим проектам или следи за анонсами новых!";
+
+  const [pageContent, setPageContent] = useState(null);
+  const [fullPageContent, setFullPageContent] = useState(null);
+  const [eventsData, setEventsData] = useState([]);
+
+  const [loadingPageContent, setLoadingPageContent] = useState(true);
+  const [loadingFullPageContent, setLoadingFullPageContent] = useState(true);
+  const [loadingEvents, setLoadingEvents] = useState(true);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    status: "all",
+    dateFrom: "",
+    dateTo: "",
+  });
+
+  useEffect(() => {
+    async function fetchPageContent() {
+      try {
+        const response = await apiService.getPageContent("event");
+        setPageContent(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки контента страницы мероприятий:", error);
+      } finally {
+        setLoadingPageContent(false);
+      }
+    }
+    fetchPageContent();
+  }, []);
+
+  useEffect(() => {
+    async function fetchFullPageContent() {
+      try {
+        const response = await apiService.getPageContentFull("event");
+        setFullPageContent(response.data);
+      } catch (error) {
+        console.error(
+          "Ошибка загрузки полного контента страницы мероприятий:",
+          error,
+        );
+      } finally {
+        setLoadingFullPageContent(false);
+      }
+    }
+    fetchFullPageContent();
+  }, []);
+
   useEffect(() => {
     async function fetchEvents() {
       try {
         const response = await apiService.getEvents();
         setEventsData(response.data);
+        console.log("Загруженные мероприятия:", response.data);
       } catch (error) {
         console.error("Ошибка загрузки данных:", error);
       } finally {
-        setLoading(false);
+        setLoadingEvents(false);
       }
     }
     fetchEvents();
   }, []);
 
-  // Фильтрация и поиск
   const filteredEvents = useMemo(() => {
     let filtered = [...eventsData];
 
-    // Поиск
     if (searchQuery) {
       filtered = filtered.filter((event) =>
-        event.title.toLowerCase().includes(searchQuery.toLowerCase())
+        event.title.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
-    // Фильтр по статусу
     if (filters.status !== "all") {
       const now = new Date();
       filtered = filtered.filter((event) => {
@@ -92,22 +131,20 @@ function EventsPage() {
       });
     }
 
-    // Фильтр по датам
     if (filters.dateFrom) {
       filtered = filtered.filter(
-        (event) => new Date(event.date_time) >= new Date(filters.dateFrom)
+        (event) => new Date(event.date_time) >= new Date(filters.dateFrom),
       );
     }
     if (filters.dateTo) {
       filtered = filtered.filter(
-        (event) => new Date(event.date_time) <= new Date(filters.dateTo)
+        (event) => new Date(event.date_time) <= new Date(filters.dateTo),
       );
     }
 
     return filtered;
   }, [eventsData, searchQuery, filters]);
 
-  // Разделение на предстоящие и завершенные
   const upcomingEvents = useMemo(() => {
     const now = new Date();
     return filteredEvents
@@ -132,47 +169,53 @@ function EventsPage() {
       transition={pageTransition}
     >
       <div className="content">
-        <div className="events-header">
-          <h1>Мероприятия</h1>
-          <p className="events-description">
-            Здесь ты найдешь все актуальные проекты и мероприятия СНС УлГТУ.
-            Присоединяйся к действующим проектам или следи за анонсами новых!
-          </p>
-        </div>
-
-        {loading ? (
+        {loadingPageContent ? (
           <div className="loading">
-            <p>Загрузка мероприятий...</p>
+            <p>Загрузка контента страницы...</p>
           </div>
         ) : (
           <>
-            <Search
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              totalCount={filteredEvents.length}
-              placeholder="Поиск по названию..."
-              counterLabel="Всего мероприятий:"
-            />
+            <div className="events-header">
+              <h1>{pageContent?.title || defaultHeaderText}</h1>
+              <p className="events-description">
+                {pageContent?.description || defaultHeaderDescription}
+              </p>
+            </div>
+            {loadingEvents ? (
+              <div className="loading">
+                <p>Загрузка мероприятий...</p>
+              </div>
+            ) : (
+              <>
+                <Search
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  totalCount={filteredEvents.length}
+                  placeholder="Поиск по названию..."
+                  counterLabel="Всего мероприятий:"
+                />
 
-            <Filters
-              config={configEventsFilters}
-              filters={filters}
-              setFilters={setFilters}
-            />
+                <Filters
+                  config={configEventsFilters}
+                  filters={filters}
+                  setFilters={setFilters}
+                />
 
-            <EventsSection
-              title="Предстоящие события"
-              events={upcomingEvents}
-              emptyMessage="Пока нет запланированных мероприятий"
-            />
+                <EventsSection
+                  title="Предстоящие события"
+                  events={upcomingEvents}
+                  emptyMessage="Пока нет запланированных мероприятий"
+                />
 
-            <EventsSection
-              title="Завершенные мероприятия"
-              events={completedEvents}
-              emptyMessage="Завершенных мероприятий не найдено"
-            />
+                <EventsSection
+                  title="Завершенные мероприятия"
+                  events={completedEvents}
+                  emptyMessage="Завершенных мероприятий не найдено"
+                />
 
-            <ContactForm />
+                <ContactForm />
+              </>
+            )}
           </>
         )}
       </div>

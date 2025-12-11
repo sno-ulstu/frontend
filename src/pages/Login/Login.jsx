@@ -21,7 +21,6 @@ function LoginPage() {
         formData.password
       );
 
-      localStorage.setItem("token", response.data.token);
       window.location.href = "/admin";
       console.log("Login successful:", response.data);
     } catch (err) {

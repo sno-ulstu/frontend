@@ -19,6 +19,10 @@
   gap: 2rem;
 }
 
+.events-section-container .events-grid > :first-child {
+  grid-row: span 2;
+}
+
 .empty-message {
   color: rgba(255, 255, 255, 0.6);
   font-size: 1.1rem;

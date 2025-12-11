@@ -8,39 +8,6 @@ import CallToAction from "../../components/CallToAction/CallToAction";
 import "./Members.css";
 
 function MembersPage() {
-  const [membersdata, setMembersData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filters, setFilters] = useState({
-    role: "Все",
-    direction: "Все направления",
-  });
-
-  const configMembersFilters = {
-    buttonsFilters: [
-      {
-        key: "role",
-        label: "Роль",
-        options: [
-          { value: "Все", label: "Все" },
-          { value: "Руководитель", label: "Руководитель" },
-          { value: "Участник", label: "Участник" },
-        ],
-      },
-      {
-        key: "direction",
-        label: "Направление",
-        options: [
-          { value: "Все направления", label: "Все направления" },
-          { value: "Разработка ПО", label: "Разработка ПО" },
-          { value: "Научные исследования", label: "Научные исследования" },
-          { value: "Дизайн", label: "Дизайн" },
-          { value: "Маркетинг", label: "Маркетинг" },
-        ],
-      },
-    ],
-  };
-
   const pageVariants = {
     initial: { opacity: 0, x: "-100vw" },
     in: { opacity: 1, x: 0 },
@@ -53,6 +20,50 @@ function MembersPage() {
     duration: 0.6,
   };
 
+  const configMembersFilters = {
+    buttonsFilters: [
+      {
+        key: "position",
+        label: "Роль",
+        options: [
+          { value: "Все", label: "Все" },
+          { value: "LEADER", label: "Организатор" },
+          { value: "PARTICIPANT", label: "Участник" },
+        ],
+      },
+      // {
+      //   key: "direction",
+      //   label: "Направление",
+      //   options: [
+      //     { value: "Все направления", label: "Все направления" },
+      //     { value: "Разработка ПО", label: "Разработка ПО" },
+      //     { value: "Научные исследования", label: "Научные исследования" },
+      //     { value: "Дизайн", label: "Дизайн" },
+      //     { value: "Маркетинг", label: "Маркетинг" },
+      //   ],
+      // },
+    ],
+  };
+
+  const defaultHeaderText = "Команда СНС УлГТУ";
+  const defaultHeaderDescription =
+    "Познакомься с активными участниками нашего сообщества — студентами, \
+     которые создают проекты, организуют мероприятия и двигают науку вперед";
+
+  const [pageContent, setPageContent] = useState(null);
+  const [fullPageContent, setFullPageContent] = useState(null);
+  const [membersdata, setMembersData] = useState([]);
+
+  const [loadingContent, setLoadingContent] = useState(true);
+  const [loadingFullContent, setLoadingFullContent] = useState(true);
+  const [loadingMembers, setLoadingMembers] = useState(true);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    position: "Все",
+    direction: "Все направления",
+  });
+
   useEffect(() => {
     async function fetchMembers() {
       try {
@@ -62,39 +73,65 @@ function MembersPage() {
       } catch (err) {
         console.error("Ошибка загрузки данных:", err);
       } finally {
-        setLoading(false);
+        setLoadingMembers(false);
       }
     }
     fetchMembers();
   }, []);
 
-  // Фильтрация и поиск
+  useEffect(() => {
+    async function fetchContent() {
+      try {
+        const response = await apiService.getPageContent("manager");
+        setPageContent(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки контента страницы участников:", error);
+      } finally {
+        setLoadingContent(false);
+      }
+    }
+    fetchContent();
+  }, []);
+
+  useEffect(() => {
+    async function fetchFullContent() {
+      try {
+        const response = await apiService.getPageContentFull("members");
+        setFullPageContent(response.data);
+      } catch (error) {
+        console.error(
+          "Ошибка загрузки полного контента страницы участников:",
+          error,
+        );
+      } finally {
+        setLoadingFullContent(false);
+      }
+    }
+    fetchFullContent();
+  }, []);
+
   const filteredMembers = useMemo(() => {
     let filtered = [...membersdata];
 
-    // Поиск
     if (searchQuery) {
       filtered = filtered.filter((member) =>
-        member.name.toLowerCase().includes(searchQuery.toLowerCase())
+        member.name.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
-    // Фильтр по роли
-    if (filters.role !== "Все") {
-      filtered = filtered.filter((member) => member.role === filters.role);
+    if (filters.position !== "Все") {
+      filtered = filtered.filter((member) => member.position === filters.position);
     }
 
-    // Фильтр по направлению
     if (filters.direction !== "Все направления") {
       filtered = filtered.filter(
-        (member) => member.direction === filters.direction
+        (member) => member.direction === filters.direction,
       );
     }
 
     return filtered;
   }, [membersdata, searchQuery, filters]);
 
-  // Разделение на топ участников и обычных
   const topMembers = useMemo(() => {
     return filteredMembers
       .filter((member) => member.isTop || member.role === "Руководитель")
@@ -103,7 +140,7 @@ function MembersPage() {
 
   const regularMembers = useMemo(() => {
     return filteredMembers.filter(
-      (member) => !member.isTop && member.role !== "Руководитель"
+      (member) => !member.isTop && member.role !== "Руководитель",
     );
   }, [filteredMembers]);
 
@@ -117,52 +154,58 @@ function MembersPage() {
       transition={pageTransition}
     >
       <div className="content">
-        <div className="members-header">
-          <h1>Команда СНС УлГТУ</h1>
-          <p className="members-description">
-            Познакомься с активными участниками нашего сообщества — студентами,
-            которые создают проекты, организуют мероприятия и двигают науку
-            вперед
-          </p>
-        </div>
-
-        {loading ? (
+        {loadingContent ? (
           <div className="loading">
-            <p>Загрузка участников...</p>
+            <p>Загрузка контента страницы...</p>
           </div>
         ) : (
           <>
-            <Search
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              totalCount={filteredMembers.length}
-              placeholder="Поиск по имени..."
-              counterLabel="Всего участников:"
-            />
+            <div className="members-header">
+              <h1>{pageContent?.title || defaultHeaderText}</h1>
+              <p className="members-description">
+                {pageContent?.description || defaultHeaderDescription}
+              </p>
+            </div>
 
-            <Filters
-              config={configMembersFilters}
-              filters={filters}
-              setFilters={setFilters}
-            />
+            {loadingMembers ? (
+              <div className="loading">
+                <p>Загрузка участников...</p>
+              </div>
+            ) : (
+              <>
+                <Search
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  totalCount={filteredMembers.length}
+                  placeholder="Поиск по имени..."
+                  counterLabel="Всего участников:"
+                />
 
-            {topMembers.length > 0 && (
-              <MembersSection
-                title="Топ участники"
-                members={topMembers}
-                emptyMessage=""
-                isTopSection={true}
-              />
+                <Filters
+                  config={configMembersFilters}
+                  filters={filters}
+                  setFilters={setFilters}
+                />
+
+                {topMembers.length > 0 && (
+                  <MembersSection
+                    title="Топ участники"
+                    members={topMembers}
+                    emptyMessage=""
+                    isTopSection={true}
+                  />
+                )}
+
+                <MembersSection
+                  title="Участники"
+                  members={regularMembers}
+                  emptyMessage="Участники не найдены"
+                  isTopSection={false}
+                />
+
+                <CallToAction />
+              </>
             )}
-
-            <MembersSection
-              title="Участники"
-              members={regularMembers}
-              emptyMessage="Участники не найдены"
-              isTopSection={false}
-            />
-
-            <CallToAction />
           </>
         )}
       </div>

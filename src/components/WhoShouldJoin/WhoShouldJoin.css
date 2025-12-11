@@ -49,6 +49,13 @@
   margin-bottom: 1.5rem;
 }
 
+.who-icon img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+    /* filter: brightness(0) saturate(100%) invert(100%); */
+}
+
 .who-title {
   font-size: 1.4rem;
   color: #FFFFFF;

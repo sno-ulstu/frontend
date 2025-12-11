@@ -1,18 +1,15 @@
 import "./Home.css";
 import { useState, useEffect, use } from "react";
 import { apiService } from "../../services/api";
+import { getPhotoUrl } from "../../services/utils";
 import { API_URL } from "../../config/api";
 import { motion } from "framer-motion";
 import Statistics from "../../components/Statistics/Statistics";
 import Activities from "../../components/Activities/Activities";
 import CallToAction from "../../components/CallToAction/CallToAction";
 import WhoShouldJoin from "../../components/WhoShouldJoin/WhoShouldJoin";
-import team from "../../assets/team.svg";
-import vk from "../../assets/vk.svg";
-import tg from "../../assets/tg.svg";
 
 function HomePage() {
-
   const pageVariants = {
     initial: { opacity: 0, x: "-100vw" },
     in: { opacity: 1, x: 0 },
@@ -22,100 +19,235 @@ function HomePage() {
   const pageTransition = {
     type: "tween",
     ease: "easeInOut",
-    duration: 0.6
+    duration: 0.6,
   };
 
-  const [images, setImages] = useState([]);
+  const defaultHeaderText = "Студенческое научное сообщество УлГТУ";
+  const defaultHeaderDescription =
+    "Наше сообщество призвано объединить студентов Университета, \
+     желающих участвовать в научно-исследовательской, \
+     практической и проектной работе";
+
   const [content, setContent] = useState(null);
+  const [fullContent, setFullContent] = useState(null);
+
+  const [membersAvatars, setMembersAvatars] = useState([]);
+
+  const [socialLinks, setSocialLinks] = useState([]);
   const [stats, setStats] = useState([]);
   const [activitiesData, setActivitiesData] = useState([]);
   const [targetAudience, setTargetAudience] = useState([]);
 
-  const [loadingImages, setLoadingImages] = useState(true);
   const [loadingContent, setLoadingContent] = useState(true);
+  const [loadingFullContent, setLoadingFullContent] = useState(true);
+  const [loadingSocialLinks, setLoadingSocialLinks] = useState(true);
+
+  const [loadingMembersImages, setLoadingMembersImages] = useState(true);
+
   const [loadingStats, setLoadingStats] = useState(true);
   const [loadingActivities, setLoadingActivities] = useState(true);
   const [loadingTargetAudience, setLoadingTargetAudience] = useState(true);
 
   useEffect(() => {
-    async function fetchImages() {
+    async function fetchContent() {
       try {
-        const response = await apiService.getMembersImages();
-
-        console.log(response.data);
-        setImages(response.data);
+        const response = await apiService.getPageContent("main");
+        setContent(response.data);
       } catch (error) {
-        console.error("Ошибка загрузки данных:", error);
+        console.error("Ошибка загрузки контента главной страницы:", error);
       } finally {
-        setLoadingImages(false);
+        setLoadingContent(false);
       }
     }
-    fetchImages();
+    fetchContent();
   }, []);
 
+  useEffect(() => {
+    async function fetchFullContent() {
+      try {
+        const response = await apiService.getPageContentFull("main");
+        setFullContent(response.data);
+        console.log(response.data);
+      } catch (error) {
+        console.error(
+          "Ошибка загрузки полного контента главной страницы:",
+          error,
+        );
+      }
+      finally {
+        setLoadingFullContent(false);
+      }
+    }
+    fetchFullContent();
+  }, []);
+
+  useEffect(() => {
+    async function fetchSocialLinks() {
+      try {
+        const response = await apiService.getSocialLinks();
+        setSocialLinks(response.data);
+        console.log(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки социальных ссылок:", error);
+      } finally {
+        setLoadingSocialLinks(false);
+      }
+    }
+    fetchSocialLinks();
+  }, []);
+
+  useEffect(() => {
+    async function fetchMembersImages() {
+      try {
+        const response = await apiService.getMembersAvatars(3);
+        setMembersAvatars(response.data);
+        console.log("Avatars response:", response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки аватаров участников:", error);
+      } finally {
+        setLoadingMembersImages(false);
+      }
+    }
+    fetchMembersImages();
+  }, []);
   // useEffect(() => {
-  //   async function fetchContent() {
+  //   async function fetchMembersImages() {
   //     try {
-  //       const response = await apiService.homePageContent();
-  //       setContent(response.data);
+  //       const [avatarsRes, countRes] = await Promise.all([
+  //         apiService.getMembersAvatars(3),
+  //         apiService.getMembersCount(),
+  //       ]);
+
+  //       console.log("avatarsRes:", avatarsRes.data);
+  //       console.log("countRes:", countRes.data);
+  //       setMembersAvatars(avatarsRes.data);
+  //       setMembersCount(countRes.data);
   //     } catch (error) {
-  //       console.error("Ошибка загрузки контента главной страницы:", error);
+  //       console.error("Ошибка загрузки данных:", error);
   //     } finally {
-  //       setLoadingContent(false);
+  //       setLoadingMembersData(false);
   //     }
   //   }
-  //   fetchContent();
+  //   fetchMembersImages();
   // }, []);
 
-  // useEffect(() => {
-  //   async function fetchStats() {
-  //     try {
-  //       const response = await apiService.getStatistics();
-  //       setStats(response.data);
-  //       console.log(response.data);
-  //     } catch (error) {
-  //       console.error("Ошибка загрузки статистики:", error);
-  //     }
-  //     finally {
-  //       setLoadingStats(false);
-  //     }
-  //   }
-  //   fetchStats();
-  // }, []);
+  useEffect(() => {
+    async function fetchStats() {
+      try {
+        const response = await apiService.getStatistics();
+        setStats(response.data);
+        console.log(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки статистики:", error);
+      } finally {
+        setLoadingStats(false);
+      }
+    }
+    fetchStats();
+  }, []);
 
-  // useEffect(() => {
-  //   async function fetchActivitiesData() {
-  //     try {
-  //       const response = await apiService.getActivities();
-  //       setActivitiesData(response.data);
-  //       console.log(response.data);
-  //     }
-  //     catch (error) {
-  //       console.error("Ошибка загрузки данных о деятельности:", error);
-  //     }
-  //     finally {
-  //       setLoadingActivities(false);
-  //     }
-  //   }
-  //   fetchActivitiesData();
-  // }, []);
+  useEffect(() => {
+    async function fetchActivitiesData() {
+      try {
+        const response = await apiService.getActivities();
+        setActivitiesData(response.data);
+        console.log(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки данных о деятельности:", error);
+      } finally {
+        setLoadingActivities(false);
+      }
+    }
+    fetchActivitiesData();
+  }, []);
 
-  // useEffect(() => {
-  //   async function fetchTargetAudience() {
-  //     try {
-  //       const response = await apiService.getTargetAudience();
-  //       setTargetAudience(response.data);
-  //       console.log(response.data);
-  //     }
-  //     catch (error) {
-  //       console.error("Ошибка загрузки данных о целевой аудитории:", error);
-  //     }
-  //     finally {
-  //       setLoadingTargetAudience(false);
-  //     }
-  //   }
-  //   fetchTargetAudience();
-  // }, []);
+  useEffect(() => {
+    async function fetchTargetAudience() {
+      try {
+        const response = await apiService.getTargetAudience();
+        setTargetAudience(response.data);
+        console.log(response.data);
+      } catch (error) {
+        console.error("Ошибка загрузки данных о целевой аудитории:", error);
+      } finally {
+        setLoadingTargetAudience(false);
+      }
+    }
+    fetchTargetAudience();
+  }, []);
+
+  const SocialLinks = () => {
+    if (loadingSocialLinks) {
+      return <SocialLinksSkeleton />;
+    }
+
+    return (
+      <ul className="social-links">
+        {Array.isArray(socialLinks) &&
+          socialLinks.map((link, index) => (
+            <li key={index}>
+              <a href={link.link} target="_blank" rel="noopener noreferrer">
+                <img src={getPhotoUrl(link.photo, "social")} alt={link.name} className="social-icon" />
+                <span className="social-text">{`Мы в ${link.name}`}</span>
+              </a>
+            </li>
+          ))}
+      </ul>
+    );
+  };
+
+  const SocialLinksSkeleton = () => {
+    return (
+      <ul className="social-links">
+        <li>
+          <div className="social-icon skeleton" />
+          <div className="social-text skeleton" />
+        </li>
+        <li>
+          <div className="social-icon skeleton" />
+          <div className="social-text skeleton" />
+        </li>
+      </ul>
+    );
+  };
+
+  const MembersSection = () => {
+    if (loadingMembersImages) {
+      return <MembersSectionSkeleton />;
+    }
+
+    return (
+      <div className="members-section">
+        <div className="avatars">
+          {Array.isArray(membersAvatars) &&
+            membersAvatars.map((el, index) => (
+              <img
+                key={index}
+                src={getPhotoUrl(el, "manager")}
+                alt={`Участник ${index + 1}`}
+                className="avatar"
+              />
+            ))}
+        </div>
+
+        <p>{stats["Участников"]}+ Участников</p>
+      </div>
+    );
+  };
+
+  const MembersSectionSkeleton = () => {
+    return (
+      <div className="members-section">
+        <div className="avatars">
+          <div className="avatar placeholder" />
+          <div className="avatar placeholder" />
+          <div className="avatar placeholder" />
+        </div>
+
+        <p>Загрузка...</p>
+      </div>
+    );
+  };
 
   return (
     <motion.div
@@ -129,173 +261,59 @@ function HomePage() {
       <div className="content">
         <div className="info-block">
           <div className="info">
-            {/* { content && !loadingContent ? (
+            {content && !loadingContent ? (
               <>
-                <h1>{content.title}</h1>
-                <p>{content.description}</p>
-                <ul className="social-links">
-                  <li>
-                    <a
-                      href={content.vkLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img src={content.vkIconUrl} alt="VK" className="social-icon" />
-                      <span className="social-text">Мы в VK</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={content.telegramLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img src={content.telegramIconUrl} alt="Telegram" className="social-icon" />
-                      <span className="social-text">Мы в Telegram</span>
-                    </a>
-                  </li>
-                </ul>
-
-                <div className="members-section">
-                  <div className="avatars">
-                    {loadingImages || !images || images.length === 0 ? (
-                      <>
-                        <div className="avatar placeholder" />
-                        <div className="avatar placeholder" />
-                        <div className="avatar placeholder" />
-                        <div className="avatar placeholder" />
-                      </>
-                    ) : (
-                      Array.isArray(images) &&
-                      images.map((el, index) => (
-                        <img
-                          key={index}
-                          src={`${API_URL}/uploads/manager/${el}`}
-                          alt={`Участник ${index + 1}`}
-                          className="avatar"
-                        />
-                      ))
-                    )}
-                  </div>
-
-                  <p>
-                    {loadingImages
-                      ? "Загрузка..."
-                      : !images || images.length === 0
-                        ? "0 Участников"
-                        : `${images.length}+ Участников`}
-                  </p>
-                </div>
-
-                <div className="image-container">
-                  <img src={content.mainImageUrl} alt="Group" className="group-image" />
-                </div>
+                <h1>{content.title || defaultHeaderText}</h1>
+                <p>{content.description || defaultHeaderDescription}</p>
+                <SocialLinks />
+                <MembersSection />
               </>
             ) : (
               <>
                 <h1>Загрузка...</h1>
                 <p>Пожалуйста, подождите</p>
               </>
-            ) } */}
-            <h1>Студенческое научное сообщество УлГТУ</h1>
-            <p>
-              Наше сообщество призвано объединить студентов Университета,
-              желающих участвовать в научно-исследовательской, практической и
-              проектной работе
-            </p>
-
-            <ul className="social-links">
-              <li>
-                <a
-                  href="https://vk.com/sno_ulstu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src={vk} alt="VK" className="social-icon" />
-                  <span className="social-text">Мы в VK</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://t.me/sno_ulstu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src={tg} alt="Telegram" className="social-icon" />
-                  <span className="social-text">Мы в Telegram</span>
-                </a>
-              </li>
-            </ul>
-
-            <div className="members-section">
-              <div className="avatars">
-                {loadingImages || !images || images.length === 0 ? (
-                  <>
-                    <div className="avatar placeholder" />
-                    <div className="avatar placeholder" />
-                    <div className="avatar placeholder" />
-                    <div className="avatar placeholder" />
-                  </>
-                ) : (
-                  Array.isArray(images) &&
-                  images.map((el, index) => (
-                    <img
-                      key={index}
-                      src={`${API_URL}/uploads/manager/${el}`}
-                      alt={`Участник ${index + 1}`}
-                      className="avatar"
-                    />
-                  ))
-                )}
-              </div>
-
-              <p>
-                {loadingImages
-                  ? "Загрузка..."
-                  : !images || images.length === 0
-                    ? "0 Участников"
-                    : `${images.length}+ Участников`}
-              </p>
-            </div>
+            )}
           </div>
           <div className="image-container">
-            <img src={team} alt="Group" className="group-image" />
+            <img
+              src={content?.photo ? getPhotoUrl(content.photo, "page") : ''} 
+              alt="Main image"
+              className="group-image"
+            />
           </div>
         </div>
-        {/* {
-          loadingStats ? (<p>Загрузка статистики...</p>
-          ) : !stats || !Array.isArray(stats) || stats.length === 0 ? (
-            <p>Статистика недоступна</p>
-          ) : (
-            <Statistics stats={stats} />
-          )
-        } */}
-        <Statistics />
-        {/* { 
+        {loadingStats ? (
+          <p>Загрузка статистики...</p>
+        ) : !stats ? (
+          <p>Статистика недоступна</p>
+        ) : (
+          <Statistics stats={stats} />
+        )}
+        { 
           loadingActivities ? (<p>Загрузка...</p>
           ) : !activitiesData || !Array.isArray(activitiesData) || activitiesData.length === 0 ? (
             <p>Данные о деятельности недоступны</p>
           ) : (
             <Activities activities={activitiesData} />
           )
-        } */}
-        <Activities />
-        {/* <CallToAction
-          links={{
-            join: content ? content.joinLink : null,
-            learnMore: content ? content.learnMoreLink : null,
-          }}
-        /> */}
-        <CallToAction />
-        {/* {
+        }
+        {
           loadingTargetAudience ? (<p>Загрузка...</p>
           ) : !targetAudience || !Array.isArray(targetAudience) || targetAudience.length === 0 ? (
             <p>Данные о целевой аудитории недоступны</p>
           ) : (
             <WhoShouldJoin targetAudience={targetAudience} />
           )
-        } */}
-        <WhoShouldJoin />
+        }
+        <CallToAction
+          links={{
+            join: content
+              ? content.joinLink ?? "https://vk.com/sno_ulstu"
+              : "https://vk.com/sno_ulstu",
+            learnMore: content ? content.learnMoreLink ?? null : null,
+          }}
+        />
       </div>
     </motion.div>
   );

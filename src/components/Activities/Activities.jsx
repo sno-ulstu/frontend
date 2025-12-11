@@ -1,39 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { useSwipeable } from "react-swipeable";
+import { getPhotoUrl } from "../../services/utils";
 import "./Activities.css";
 
 function Activities({ activities }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  activities = [
-    {
-      title: "Научно-исследовательская работа",
-      description:
-        "Проведение исследований, работа над научными статьями и участие в конференциях",
-      icon: "🔬",
-    },
-    {
-      title: "Проектная деятельность",
-      description:
-        "Разработка реальных проектов, стартапов и инновационных решений",
-      icon: "💡",
-    },
-    {
-      title: "Конференции и семинары",
-      description:
-        "Организация и участие в научных мероприятиях различного уровня",
-      icon: "🎓",
-    },
-    {
-      title: "Публикации",
-      description:
-        "Подготовка и публикация статей в научных журналах и сборниках",
-      icon: "📚",
-    },
-  ];
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % activities.length);
@@ -42,6 +17,13 @@ function Activities({ activities }) {
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev - 1 + activities.length) % activities.length);
   };
+
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => nextSlide(),
+    onSwipedRight: () => prevSlide(),
+    preventDefaultTouchmoveEvent: true,
+    trackMouse: true,
+  });
 
   return (
     <motion.div
@@ -58,7 +40,7 @@ function Activities({ activities }) {
           <FaChevronLeft />
         </button>
 
-        <div className="carousel-container">
+        <div {...swipeHandlers} className="carousel-container">
           <div
             className="carousel-track"
             style={{
@@ -67,7 +49,16 @@ function Activities({ activities }) {
           >
             {activities.map((activity, index) => (
               <div key={index} className="activity-card">
-                <div className="activity-icon">{activity.icon}</div>
+                <div className="activity-icon">
+                  {activity.photo ? (
+                    <img
+                      src={getPhotoUrl(activity.photo, "activitie")}
+                      alt={activity.title}
+                    />
+                  ) : (
+                    <span>❓</span>
+                  )}
+                  </div>
                 <h3 className="activity-title">{activity.title}</h3>
                 <p className="activity-description">{activity.description}</p>
               </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './Admin.css';
 import MembersAdmin from '../../components/MembersAdmin/MembersAdmin';
 import EventsAdmin from '../../components/EventsAdmin/EventsAdmin';
+import PagesAdmin from '../../components/PagesAdmin/PagesAdmin';
 import OwnerAdmin from '../../components/OwnerAdmin/OwnerAdmin';
 
 function AdminPage() {
@@ -24,19 +25,26 @@ function AdminPage() {
                     >
                         Мероприятия
                     </button>
-                    <button 
+                    <button
+                        className={`admin-tab ${activeTab === 'pages' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('pages')}
+                    >
+                        Страницы
+                    </button>
+                    {/* <button 
                         className={`admin-tab ${activeTab === 'managers' ? 'active' : ''}`}
                         onClick={() => setActiveTab('managers')}
                     >
-                        Мероприятия
-                    </button>
+                        Администраторы
+                    </button> */}
                 </div>
             </div>
 
             <div className="admin-content">
                 {activeTab === 'members' && <MembersAdmin />}
                 {activeTab === 'events' && <EventsAdmin />}
-                {activeTab === 'managers' && <OwnerAdmin />}
+                {activeTab === 'pages' && <PagesAdmin />}
+                {/* {activeTab === 'managers' && <OwnerAdmin />} */}
             </div>
         </div>
     );

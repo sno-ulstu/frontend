@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, MessageCircle, Send, Target, Users, CircleUserRound } from 'lucide-react';
-import { getPhotoUrl } from "../../services/utils";
+import { getPhotoUrl, getRoleLabel } from "../../services/utils";
 import Modal from "../Modal/Modal";
 import telegramIcon from "../../assets/tg.svg";
 import vkIcon from "../../assets/vk.svg";
@@ -20,7 +20,7 @@ function MemberCard({ obj, isTopMember }) {
             <div className="member-photo-container">
               <img
                 src={getPhotoUrl(obj.photo, photoFolder)}
-                alt={obj.name}
+                alt="Фото участника"
                 className="member-photo"
               />
               {isTopMember && <div className="top-badge">⭐ Топ участник</div>}
@@ -37,7 +37,7 @@ function MemberCard({ obj, isTopMember }) {
             <div className="member-basic-details">
               <h3 className="member-name">{obj.name}</h3>
               {obj.position && (
-                <p className="member-position">{obj.position}</p>
+                <p className="member-position">{getRoleLabel(obj.position)}</p>
               )}
               <div className="member-contacts">
                 {obj.tg && (
@@ -48,11 +48,6 @@ function MemberCard({ obj, isTopMember }) {
                     rel="noopener noreferrer"
                   >
                     <Send size={18} />
-                    {/* <img
-                      src={telegramIcon}
-                      alt="Telegram"
-                      className="contact-icon"
-                    /> */}
                   </a>
                 )}
                 {obj.vk && (
@@ -63,7 +58,6 @@ function MemberCard({ obj, isTopMember }) {
                     rel="noopener noreferrer"
                   >
                     <MessageCircle size={18} />
-                    {/* <img src={vkIcon} alt="VK" className="contact-icon" /> */}
                   </a>
                 )}
               </div>

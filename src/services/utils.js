@@ -5,7 +5,16 @@ const getPhotoUrl = (photoSrc, subfolder) => {
   if (photoSrc.startsWith("http") || photoSrc.startsWith("data:")) {
     return photoSrc;
   }
-  return `${API_URL}/uploads/${subfolder}/${photoSrc}`;
+  return `${API_URL}/api/uploads/${subfolder}/${photoSrc}`;
 };
 
-export { getPhotoUrl };
+const getRoleLabel = (role) => {
+  const roleMap = {
+    'LEADER': 'Организатор',
+    'PARTICIPANT': 'Участник',
+    '': 'Без роли',
+  };
+  return roleMap[role] || role;
+};
+
+export { getPhotoUrl, getRoleLabel };

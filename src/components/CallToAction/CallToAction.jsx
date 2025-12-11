@@ -17,23 +17,22 @@ function CallToAction({ links }) {
       <div className="cta-card">
         <h2 className="cta-title">Готов развиваться в науке?</h2>
         <p className="cta-description">
-          Присоединяйся к нашему сообществу и работай над реальными проектами вместе с
-          единомышленниками
+          Присоединяйся к нашему сообществу и работай над реальными проектами
+          вместе с единомышленниками
         </p>
         <div className="cta-buttons">
           <a
-            href="https://vk.com/sno_ulstu"
-            // href={links ? links.join : "#"}
+            href={links ? links.join : "#"}
             target="_blank"
             rel="noopener noreferrer"
             className="cta-btn primary"
           >
             Присоединиться
           </a>
-          <a 
-            // href={links ? links.learnMore : "#"}
-            href="#" 
-            className="cta-btn secondary">
+          <a
+            href={links ? links.learnMore : "#"}
+            className="cta-btn secondary"
+          >
             Узнать больше
           </a>
         </div>

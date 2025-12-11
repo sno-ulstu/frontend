@@ -1,18 +1,19 @@
 import { useState, useEffect } from "react";
 import MemberCard from "../MemberCard/MemberCard";
-import { API_URL } from "../../config/api";
+import { getPhotoUrl, getRoleLabel } from "../../services/utils";
 import { apiService } from "../../services/api";
 import "./MembersAdmin.css";
 
 function MembersAdmin() {
   const [members, setMembers] = useState([]);
+  const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formMode, setFormMode] = useState("add");
   const [editingMemberId, setEditingMemberId] = useState(null);
 
   const [formData, setFormData] = useState({
     name: "",
-    position: "",
+    position: "PARTICIPANT",
     photo: null,
     photoPreview: null,
     email: "",
@@ -34,6 +35,7 @@ function MembersAdmin() {
 
   useEffect(() => {
     fetchMembers();
+    fetchMembersRoles();
   }, []);
 
   async function fetchMembers() {
@@ -46,6 +48,16 @@ function MembersAdmin() {
       console.error("Ошибка при загрузке участников:", error);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function fetchMembersRoles() {
+    try {
+      const response = await apiService.getMembersRoles();
+      setRoles(response.data);
+    } catch (error) {
+      console.error("Ошибка при загрузке ролей участников:", error);
+      setRoles([]);
     }
   }
 
@@ -121,10 +133,10 @@ function MembersAdmin() {
 
     setFormData({
       name: member.name || "",
-      position: member.position || "",
+      position: member.position || "PARTICIPANT",
       photo: null,
       photoPreview: member.photo
-        ? `${API_URL}/uploads/manager/${member.photo}`
+        ? getPhotoUrl(member.photo, "manager")
         : "/images/members/default.jpg",
       email: member.email || "",
       tg: member.tg || "",
@@ -152,7 +164,7 @@ function MembersAdmin() {
   const resetForm = () => {
     setFormData({
       name: "",
-      position: "",
+      position: "PARTICIPANT",
       photo: null,
       photoPreview: null,
       email: "",
@@ -189,14 +201,19 @@ function MembersAdmin() {
 
             <div className="form-group">
               <label htmlFor="position">Должность</label>
-              <input
-                type="text"
+              <select
                 id="position"
                 name="position"
                 value={formData.position}
                 onChange={handleChange}
                 required
-              />
+              >
+                {roles.map((role) => (
+                  <option key={role.value} value={role.value}>
+                    {role.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="form-group">
@@ -299,15 +316,15 @@ function MembersAdmin() {
                   <img
                     src={
                       member.photo
-                        ? `${API_URL}/uploads/manager/${member.photo}`
+                        ? getPhotoUrl(member.photo, "manager")
                         : "/images/members/default.jpg"
                     }
-                    alt={member.name}
+                    alt="Фото участника"
                     className="admin-item-thumbnail"
                   />
                   <div className="admin-item-details">
                     <h3>{member.name}</h3>
-                    <p>{member.position}</p>
+                    <p>{getRoleLabel(member.position)}</p>
                   </div>
                 </div>
                 <div className="admin-item-actions">

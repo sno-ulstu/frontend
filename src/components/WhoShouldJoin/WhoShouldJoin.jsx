@@ -1,33 +1,34 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { getPhotoUrl } from "../../services/utils";
 import "./WhoShouldJoin.css";
 
 function WhoShouldJoin({ targetAudience }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  targetAudience = [
-    {
-      title: "Начинающим исследователям",
-      description: "Тем, кто хочет попробовать себя в науке и получить первый опыт",
-      icon: "🔍",
-    },
-    {
-      title: "Амбициозным студентам",
-      description: "Тем, кто стремится к публикациям и участию в конференциях",
-      icon: "🎯",
-    },
-    {
-      title: "Энтузиастам проектов",
-      description: "Тем, кто хочет создавать реальные продукты и стартапы",
-      icon: "🚀",
-    },
-    {
-      title: "Ищущим единомышленников",
-      description: "Тем, кто хочет найти команду для совместной работы",
-      icon: "🤝",
-    },
-  ];
+  // targetAudience = [
+  //   {
+  //     title: "Начинающим исследователям",
+  //     description: "Тем, кто хочет попробовать себя в науке и получить первый опыт",
+  //     icon: "🔍",
+  //   },
+  //   {
+  //     title: "Амбициозным студентам",
+  //     description: "Тем, кто стремится к публикациям и участию в конференциях",
+  //     icon: "🎯",
+  //   },
+  //   {
+  //     title: "Энтузиастам проектов",
+  //     description: "Тем, кто хочет создавать реальные продукты и стартапы",
+  //     icon: "🚀",
+  //   },
+  //   {
+  //     title: "Ищущим единомышленников",
+  //     description: "Тем, кто хочет найти команду для совместной работы",
+  //     icon: "🤝",
+  //   },
+  // ];
 
   return (
     <motion.div
@@ -47,7 +48,16 @@ function WhoShouldJoin({ targetAudience }) {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
           >
-            <div className="who-icon">{item.icon}</div>
+            <div className="who-icon">
+              {item.photo ? (
+                <img
+                  src={getPhotoUrl(item.photo, "audience")}
+                  alt={item.title}
+                />
+              ) : (
+                <span>❓</span>
+              )}
+              </div>
             <h3 className="who-title">{item.title}</h3>
             <p className="who-description">{item.description}</p>
           </motion.div>

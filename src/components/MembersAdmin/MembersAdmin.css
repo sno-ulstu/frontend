@@ -5,6 +5,11 @@
   margin-bottom: 2rem;
 }
 
+.admin-preview-column {
+  /* background-color: rgba(255, 255, 255, 0.3) */
+  background-color: transparent;
+}
+
 .admin-form-column h2,
 .admin-preview-column h2,
 .admin-items-list h2 {
@@ -94,8 +99,8 @@
   background-color: #d0d0d0;
 }
 
-.card-preview {
-  background-color: #f8f8f8;
+.admin-preview-column .card-preview {
+  background-color: rgba(38, 115, 255, 0.6);
   padding: 1.5rem;
   border-radius: 12px;
   display: flex;

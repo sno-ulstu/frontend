@@ -2,23 +2,29 @@ import { useState, useEffect } from "react";
 import EventCard from "../../components/EventCard/EventCard";
 import { API_URL } from "../../config/api";
 import { apiService } from "../../services/api";
+import { getPhotoUrl } from "../../services/utils";
 import "./EventsAdmin.css";
 
 function EventsAdmin() {
   const [events, setEvents] = useState([]);
+  const [tags, setTags] = useState([]);
+  const [managers, setManagers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formMode, setFormMode] = useState("add");
   const [editingEventId, setEditingEventId] = useState(null);
 
   const [formData, setFormData] = useState({
     title: "",
-    director_id: "",
+    organizer_id: "",
     description: "",
     date_time: "",
     location: "",
     link: "",
     photo: null,
     photoPreview: null,
+    is_hidden: false,
+    tag_ids: [],
+    manager_ids: [],
   });
 
   const eventPreview = {
@@ -33,12 +39,14 @@ function EventsAdmin() {
 
   useEffect(() => {
     fetchEvents();
+    fetchTags();
+    fetchManagers();
   }, []);
 
   async function fetchEvents() {
     try {
       setLoading(true);
-      const response = await apiService.getEvents();
+      const response = await apiService.getAllEvents();
 
       console.log("События получены:", response.data);
       setEvents(response.data);
@@ -48,6 +56,36 @@ function EventsAdmin() {
       setLoading(false);
     }
   }
+
+  async function fetchTags() {
+    try {
+      const response = await apiService.getTags();
+      setTags(response.data);
+    } catch (err) {
+      console.error("Ошибка при загрузке тегов:", err);
+    }
+  }
+
+  async function fetchManagers() {
+    try {
+      const response = await apiService.getMembers();
+      setManagers(response.data);
+    } catch (err) {
+      console.error("Ошибка при загрузке менеджеров:", err);
+    }
+  }
+
+  const handleTagToggle = (tagId) => {
+    setFormData((prev) => {
+      const isSelected = prev.tag_ids.includes(tagId);
+      return {
+        ...prev,
+        tag_ids: isSelected
+          ? prev.tag_ids.filter((id) => id !== tagId)
+          : [...prev.tag_ids, tagId],
+      };
+    });
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -77,11 +115,15 @@ function EventsAdmin() {
 
     const formDataToSend = new FormData();
     formDataToSend.append("title", formData.title);
-    formDataToSend.append("director_id", formData.director_id);
+    formDataToSend.append("organizer_id", formData.organizer_id);
     formDataToSend.append("description", formData.description);
     formDataToSend.append("date_time", formData.date_time);
     formDataToSend.append("location", formData.location);
     formDataToSend.append("link", formData.link);
+
+    formDataToSend.append("tag_ids", formData.tag_ids.length > 0 ? JSON.stringify(formData.tag_ids) : JSON.stringify([]));
+    formDataToSend.append("manager_ids", JSON.stringify([]));
+    formDataToSend.append("is_hidden", formData.is_hidden);
 
     if (formData.photo) {
       formDataToSend.append("photo", formData.photo);
@@ -127,17 +169,22 @@ function EventsAdmin() {
     const dateTime = event.date_time ? new Date(event.date_time) : new Date();
     const formattedDateTime = dateTime.toISOString().slice(0, 16);
 
+    const tagIds = event.tags ? event.tags.map((t) => t.id) : [];
+
     setFormData({
       title: event.title || "",
-      director_id: event.director_id || "",
+      organizer_id: event.organizer_id || "",
       description: event.description || "",
       date_time: formattedDateTime,
       location: event.location || "",
       link: event.link || "",
       photo: null,
       photoPreview: event.photo
-        ? `${API_URL}/uploads/project/${event.photo}`
+        ? `${getPhotoUrl(event.photo, "event")}`
         : "/images/default-event.jpg",
+      is_hidden: event.is_hidden,
+      tag_ids: tagIds,
+      manager_ids: [],
     });
   };
 
@@ -160,12 +207,16 @@ function EventsAdmin() {
   const resetForm = () => {
     setFormData({
       title: "",
+      organizer_id: "",
       description: "",
       date_time: "",
       location: "",
       link: "",
       photo: null,
       photoPreview: null,
+      is_hidden: false,
+      tag_ids: [],
+      manager_ids: [],
     });
     setFormMode("add");
     setEditingEventId(null);
@@ -196,14 +247,20 @@ function EventsAdmin() {
             </div>
             <div className="form-group">
               <label htmlFor="title">Организатор</label>
-              <input
-                type="text"
-                id="director_id"
-                name="director_id"
-                value={formData.director_id}
+              <select
+                id="organizer_id"
+                name="organizer_id"
+                value={formData.organizer_id}
                 onChange={handleChange}
                 required
-              />
+              >
+                <option value="">Выберите организатора</option>
+                {managers.map((manager) => (
+                  <option key={manager.id} value={manager.id}>
+                    {manager.name}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="form-group">
@@ -229,6 +286,7 @@ function EventsAdmin() {
                 required
               />
             </div>
+
 
             {/* TODO: registration link in backend */}
             {/* <div className="form-group"> */}
@@ -268,6 +326,38 @@ function EventsAdmin() {
                   <img src={formData.photoPreview} alt="Предпросмотр" />
                 </div>
               )}
+            </div>
+
+            <div className="form-group">
+              <label>Теги</label>
+              <div className="checkbox-group">
+                {tags.map((tag) => (
+                  <label key={tag.id} className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={formData.tag_ids.includes(tag.id)}
+                      onChange={() => handleTagToggle(tag.id)}
+                    />
+                    <span>{tag.text}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="is_hidden">Скрыть мероприятие</label>
+              <input
+                type="checkbox"
+                id="is_hidden"
+                name="is_hidden"
+                checked={formData.is_hidden}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    is_hidden: e.target.checked,
+                  }))
+                }
+              />
             </div>
 
             <div className="form-actions">
@@ -312,7 +402,7 @@ function EventsAdmin() {
                   <img
                     src={
                       event.photo
-                        ? `${API_URL}/uploads/project/${event.photo}`
+                        ? `${getPhotoUrl(event.photo, "event")}`
                         : "/images/default-event.jpg"
                     }
                     alt={event.title}

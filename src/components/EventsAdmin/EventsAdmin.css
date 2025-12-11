@@ -135,6 +135,7 @@
 .admin-item-details h3 {
   margin: 0;
   font-size: 1.1rem;
+  color: rgba(0, 0, 0, 0.85);
 }
 
 .admin-item-details p {
@@ -195,4 +196,41 @@
   text-align: center;
   padding: 2rem;
   color: #666;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.checkbox-label:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #2673ff;
+}
+
+.checkbox-label span {
+  color: #444;
+  font-size: 0.95rem;
 }

@@ -1,0 +1,338 @@
+.pages-admin {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pages-admin h1 {
+  color: #333;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+/* Tabs */
+.pages-admin .admin-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.pages-admin .tab-btn {
+  padding: 0.75rem 1.5rem;
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.pages-admin .tab-btn:hover {
+  background: #e0e0e0;
+  border-color: #ccc;
+}
+
+.pages-admin .tab-btn.active {
+  background: #2673ff;
+  color: white;
+  border-color: #2673ff;
+}
+
+/* Tab Content */
+.pages-admin .tab-content {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Page Selector */
+.pages-admin .page-selector {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f8f8f8;
+  border-radius: 12px;
+}
+
+.pages-admin .page-selector label {
+  display: block;
+  color: #444;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.pages-admin .page-selector select {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.8rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #333;
+  font-size: 1rem;
+}
+
+.pages-admin .page-selector select:focus {
+  border-color: #2673ff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(38, 115, 255, 0.3);
+}
+
+/* Admin Layout - использует те же стили что и MembersAdmin */
+.pages-admin .admin-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pages-admin .admin-form-column,
+.pages-admin .admin-list-column {
+  background: transparent;
+}
+
+.pages-admin .admin-form-column h2,
+.pages-admin .admin-list-column h2 {
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+/* Form Styles - те же что в MembersAdmin */
+.pages-admin .admin-form {
+  background-color: #f8f8f8;
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.pages-admin .admin-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.pages-admin .admin-form label {
+  display: block;
+  color: #444;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.pages-admin .admin-form input[type="text"],
+.pages-admin .admin-form input[type="url"],
+.pages-admin .admin-form input[type="email"],
+.pages-admin .admin-form input[type="number"],
+.pages-admin .admin-form input[type="file"],
+.pages-admin .admin-form textarea,
+.pages-admin .admin-form select {
+  width: 100%;
+  padding: 0.8rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #333;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.pages-admin .admin-form input:focus,
+.pages-admin .admin-form textarea:focus,
+.pages-admin .admin-form select:focus {
+  outline: none;
+  border-color: #2673ff;
+  box-shadow: 0 0 5px rgba(38, 115, 255, 0.3);
+}
+
+.pages-admin .admin-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Photo Preview */
+.pages-admin .photo-preview {
+  margin-top: 1rem;
+  max-width: 200px;
+}
+
+.pages-admin .photo-preview img {
+  width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Form Actions */
+.pages-admin .form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pages-admin .btn-submit,
+.pages-admin .btn-cancel {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pages-admin .btn-submit {
+  background-color: #2673ff;
+  color: white;
+  flex: 1;
+}
+
+.pages-admin .btn-submit:hover {
+  background-color: #1b5fd9;
+}
+
+.pages-admin .btn-cancel {
+  background-color: #e0e0e0;
+  color: #444;
+}
+
+.pages-admin .btn-cancel:hover {
+  background-color: #d0d0d0;
+}
+
+/* Items List */
+.pages-admin .items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pages-admin .admin-item-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.pages-admin .admin-item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.pages-admin .admin-item-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.pages-admin .admin-item-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.pages-admin .admin-item-content h3 {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.pages-admin .admin-item-content p,
+.pages-admin .admin-item-content a {
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+.pages-admin .admin-item-content a:hover {
+  color: #2673ff;
+}
+
+.pages-admin .tag-badge {
+  padding: 0.5rem 1rem;
+  background: #2673ff;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.pages-admin .admin-item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pages-admin .btn-edit,
+.pages-admin .btn-delete {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pages-admin .btn-edit {
+  background-color: #f0f0f0;
+  color: #444;
+}
+
+.pages-admin .btn-edit:hover {
+  background-color: #e0e0e0;
+}
+
+.pages-admin .btn-delete {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.pages-admin .btn-delete:hover {
+  background-color: #ffcdd2;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .pages-admin .admin-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pages-admin {
+    padding: 1rem;
+  }
+
+  .pages-admin .admin-tabs {
+    flex-direction: column;
+  }
+
+  .pages-admin .tab-btn {
+    width: 100%;
+  }
+
+  .pages-admin .form-actions {
+    flex-direction: column;
+  }
+
+  .pages-admin .admin-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pages-admin .admin-item-actions {
+    width: 100%;
+  }
+
+  .pages-admin .btn-edit,
+  .pages-admin .btn-delete {
+    flex: 1;
+  }
+}
