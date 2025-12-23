@@ -30,7 +30,6 @@ function MemberCard({ obj, isTopMember }) {
                 aria-label="Подробнее"
               >
                 <CircleUserRound size={18} />
-                {/* <span className="toggle-icon">👤</span> */}
               </button>
             </div>
 
@@ -80,7 +79,7 @@ function MemberCard({ obj, isTopMember }) {
             <div className="member-modal-title">
               <h2>{obj.name}</h2>
               {obj.position && (
-                <h3 className="member-modal-position">{obj.position}</h3>
+                <h3 className="member-modal-position">{getRoleLabel(obj.position)}</h3>
               )}
             </div>
           </div>
@@ -105,7 +104,6 @@ function MemberCard({ obj, isTopMember }) {
                       <Mail size={20} />
                     </span>
                     <span className="modal-contact-label">Email:</span>
-                    {/* <span className="modal-contact-icon">✉️</span> */}
                     <span className="modal-contact-value">{obj.email}</span>
                   </a>
                 )}
@@ -120,7 +118,6 @@ function MemberCard({ obj, isTopMember }) {
                       <Send size={20} />
                     </span>
                     <span className="modal-contact-label">Telegram:</span>
-                    {/* <span className="modal-contact-icon">📱</span> */}
                     <span className="modal-contact-value">@{obj.tg}</span>
                   </a>
                 )}
@@ -135,7 +132,6 @@ function MemberCard({ obj, isTopMember }) {
                       <MessageCircle size={20} />
                     </span>
                     <span className="modal-contact-label">VK:</span>
-                    {/* <span className="modal-contact-icon">💬</span> */}
                     <span className="modal-contact-value">@{obj.vk}</span>
                   </a>
                 )}
@@ -158,7 +154,6 @@ function MemberCard({ obj, isTopMember }) {
                     <div className="modal-event-icon">
                       <Target size={24} />
                     </div>
-                    {/* <div className="modal-event-icon">🎯</div> */}
                     <div className="modal-event-info">
                       <h5 className="modal-event-title">{event.title}</h5>
                       <span className="modal-event-date">{event.date}</span>

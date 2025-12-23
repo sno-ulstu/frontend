@@ -131,6 +131,7 @@ function MembersAdmin() {
     setFormMode("edit");
     setEditingMemberId(member.id);
 
+    console.log(member);
     setFormData({
       name: member.name || "",
       position: member.position || "PARTICIPANT",

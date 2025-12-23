@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Environment files (keep .env.development and .env.production in repo)
+.env
+.env.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import EventCard from "../../components/EventCard/EventCard";
-import { API_URL } from "../../config/api";
 import { apiService } from "../../services/api";
 import { getPhotoUrl } from "../../services/utils";
 import "./EventsAdmin.css";
@@ -88,12 +87,25 @@ function EventsAdmin() {
   };
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+  const { name, value } = e.target;
+  
+  if (name === 'date' || name === 'time') {
+    const currentDate = formData.date_time.slice(0, 10) || new Date().toISOString().slice(0, 10);
+    const currentTime = formData.date_time.slice(11, 16) || '00:00';
+    
+    setFormData((prev) => ({
+      ...prev,
+      date_time: name === 'date' 
+        ? `${value}T${currentTime}` 
+        : `${currentDate}T${value}`,
+    }));
+  } else {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-  };
+  }
+};
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
@@ -113,11 +125,15 @@ function EventsAdmin() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Преобразуем локальное время в ISO формат для корректной отправки на бэкенд
+    const localDateTime = new Date(formData.date_time);
+    const isoDateTime = localDateTime.toISOString();
+
     const formDataToSend = new FormData();
     formDataToSend.append("title", formData.title);
     formDataToSend.append("organizer_id", formData.organizer_id);
     formDataToSend.append("description", formData.description);
-    formDataToSend.append("date_time", formData.date_time);
+    formDataToSend.append("date_time", isoDateTime);
     formDataToSend.append("location", formData.location);
     formDataToSend.append("link", formData.link);
 
@@ -167,7 +183,10 @@ function EventsAdmin() {
     setEditingEventId(event.id);
 
     const dateTime = event.date_time ? new Date(event.date_time) : new Date();
-    const formattedDateTime = dateTime.toISOString().slice(0, 16);
+    const offset = dateTime.getTimezoneOffset() * 60000;
+    const localDateTime = new Date(dateTime.getTime() - offset);
+    const formattedDateTime = localDateTime.toISOString().slice(0, 16);
+
 
     const tagIds = event.tags ? event.tags.map((t) => t.id) : [];
 
@@ -264,12 +283,24 @@ function EventsAdmin() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="date_time">Дата и время</label>
+              <label htmlFor="date">Дата</label>
               <input
-                type="datetime-local"
-                id="date_time"
-                name="date_time"
-                value={formData.date_time}
+                type="date"
+                id="date"
+                name="date"
+                value={formData.date_time.slice(0, 10)}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="time">Время</label>
+              <input
+                type="time"
+                id="time"
+                name="time"
+                value={formData.date_time.slice(11, 16)}
                 onChange={handleChange}
                 required
               />
@@ -286,7 +317,6 @@ function EventsAdmin() {
                 required
               />
             </div>
-
 
             {/* TODO: registration link in backend */}
             {/* <div className="form-group"> */}
