@@ -2,9 +2,15 @@ import { API_URL } from "../config/api";
 
 const getPhotoUrl = (photoSrc, subfolder) => {
   if (!photoSrc) return "/images/default-avatar.jpg";
+  
   if (photoSrc.startsWith("http") || photoSrc.startsWith("data:")) {
     return photoSrc;
   }
+  
+  if (photoSrc.startsWith("/api/uploads/")) {
+    return API_URL ? `${API_URL}${photoSrc}` : photoSrc;
+  }
+  
   return `${API_URL}/api/uploads/${subfolder}/${photoSrc}`;
 };
 
